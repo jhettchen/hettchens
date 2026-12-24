@@ -37,8 +37,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 footer{padding-bottom:32px;color:var(--soft);font-size:.875rem}
 footer p{margin:0;max-width:70ch}
 html:has(dialog[open]){overflow:hidden}
-dialog{width:min(460px,calc(100vw - 40px));max-height:calc(100vh - 64px);overflow-y:auto;padding:28px;border:1px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink)}
+dialog{width:min(460px,calc(100vw - 40px));max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);margin:auto;overflow-y:auto;padding:28px;border:1px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(43,42,40,.45)}
+dialog h2:focus{outline:none}
 dialog h2{margin:0 44px 0 0;font:600 1.625rem/1.15 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;text-wrap:balance}
 dialog dl{margin:16px 0 0}
 dialog dl div{display:flex;gap:12px;padding:3px 0}
@@ -52,7 +53,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 .close{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:8px;background:none;color:var(--soft);font:1.75rem/1 ui-sans-serif,system-ui,sans-serif;cursor:pointer}
 .close:hover{color:var(--ink)}
 @media (max-width:600px){
-  dialog{width:100%;max-width:none;max-height:85vh;margin:auto 0 0;padding:24px 20px calc(28px + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:16px 16px 0 0}
+  dialog{padding:24px 20px}
 }
 @media (max-width:1060px){
   /* top-down tree, wider than a phone: swipe sideways */
@@ -127,42 +128,42 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 </footer>
 <dialog id="ed" aria-labelledby="ed-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="ed-name">Henry Edwin “Ed” Hettchen</h2>
+  <h2 id="ed-name" tabindex="-1" autofocus>Henry Edwin “Ed” Hettchen</h2>
   <dl><div><dt>Born</dt><dd>28 July 1927, Maryland</dd></div><div><dt>Died</dt><dd>5 December 2010</dd></div></dl>
   <ul><li>Grew up in Towson, Maryland, and was working as a television repairman there in 1950.</li><li>His obituary says he served two years in the Marines after World War II, then spent more than 30 years as an electronics technician at Westinghouse.</li><li>The family remembers him as its historian. He spent years researching the Hettchens in the 1990s and 2000s.</li><li>Buried at Parkwood Cemetery, Baltimore.</li></ul>
   <p class="records">Records: 1950 census, obituary, gravestone, family memory</p>
 </dialog>
 <dialog id="martha" aria-labelledby="martha-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="martha-name">Martha Sue Montgomery</h2>
+  <h2 id="martha-name" tabindex="-1" autofocus>Martha Sue Montgomery</h2>
   <dl><div><dt>Born</dt><dd>1 April 1931</dd></div><div><dt>Died</dt><dd>16 November 1984</dd></div></dl>
   <ul><li>Ed’s obituary says they met through a church club in Baltimore.</li><li>Daughter of Marion and Lura Montgomery, and sister of Virginia and William.</li><li>Shares a gravestone with Ed at Parkwood Cemetery, Baltimore.</li></ul>
   <p class="records">Records: Maryland death index, gravestone, obituaries of Ed and of her brother William</p>
 </dialog>
 <dialog id="henry" aria-labelledby="henry-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="henry-name">Henry Hettchen</h2>
+  <h2 id="henry-name" tabindex="-1" autofocus>Henry Hettchen</h2>
   <dl><div><dt>Born</dt><dd>19 June 1888, Highlandtown, Maryland</dd></div><div><dt>Died</dt><dd>31 October 1980, Towson, Maryland</dd></div></dl>
   <ul><li>Worked as an electrician for the Baltimore and Ohio Railroad.</li><li>Served in the U.S. Army from 1917 to 1919. He was a corporal and spent a year overseas, including the battles of St. Mihiel and Meuse-Argonne.</li><li>In 1917 he was supporting his widowed mother.</li><li>Buried at Parkwood Cemetery, Baltimore.</li></ul>
   <p class="records">Records: 1900 and 1950 censuses, 1917 and 1942 draft cards, Maryland war service record, death certificate</p>
 </dialog>
 <dialog id="edna" aria-labelledby="edna-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="edna-name">Edna May Becker</h2>
+  <h2 id="edna-name" tabindex="-1" autofocus>Edna May Becker</h2>
   <dl><div><dt>Born</dt><dd>16 September 1896, Maryland</dd></div><div><dt>Died</dt><dd>9 April 1992, Ellicott City, Maryland</dd></div></dl>
   <ul><li>Worked as a nurse’s aide in 1950.</li><li>Lived to 95.</li><li>Buried with Henry at Parkwood Cemetery, Baltimore.</li></ul>
   <p class="records">Records: 1950 census, death certificate, gravestone</p>
 </dialog>
 <dialog id="franz" aria-labelledby="franz-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="franz-name">Franz (Frank) Hettchen</h2>
+  <h2 id="franz-name" tabindex="-1" autofocus>Franz (Frank) Hettchen</h2>
   <dl><div><dt>Born</dt><dd>18 July 1850, Melbach, Germany</dd></div><div><dt>Died</dt><dd>December 1900, Baltimore, Maryland</dd></div></dl>
   <ul><li>Baptized Franz in Melbach, a village in Hesse. He was known as Frank in America.</li><li>Came to the United States in 1867, at about 17.</li><li>Worked as a butcher. His funeral notice says he ran a shop on Eastern Avenue, near Highlandtown, for many years.</li><li>Buried at Mount Carmel Cemetery, Baltimore.</li></ul>
   <p class="records">Records: Melbach baptism register, 1900 census, death certificate, funeral notice</p>
 </dialog>
 <dialog id="katherine" aria-labelledby="katherine-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="katherine-name">Katherine Heiser</h2>
+  <h2 id="katherine-name" tabindex="-1" autofocus>Katherine Heiser</h2>
   <dl><div><dt>Born</dt><dd>September 1853, Germany</dd></div><div><dt>Died</dt><dd>After 1917</dd></div></dl>
   <ul><li>Married Frank in about 1872.</li><li>Had seven children. Six were living in 1900.</li><li>After Frank died, she lived with their sons in Baltimore County.</li></ul>
   <p><strong>Still looking for:</strong> when she arrived in America, and when she died.</p>
@@ -170,7 +171,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 </dialog>
 <dialog id="johannes" aria-labelledby="johannes-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="johannes-name">Johannes Hettchen</h2>
+  <h2 id="johannes-name" tabindex="-1" autofocus>Johannes Hettchen</h2>
   <dl><div><dt>Born</dt><dd>8 June 1816, Melbach, Germany</dd></div></dl>
   <ul><li>Worked as a linen weaver in Melbach.</li><li>Lost his first wife, Amalia, in 1853. He married Margaretha Kost on 17 April 1854.</li></ul>
   <p><strong>Still looking for:</strong> where he spent his later years, and when he died.</p>
@@ -178,7 +179,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 </dialog>
 <dialog id="amalia" aria-labelledby="amalia-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="amalia-name">Amalia Pilger</h2>
+  <h2 id="amalia-name" tabindex="-1" autofocus>Amalia Pilger</h2>
   <dl><div><dt>Born</dt><dd>About 25 September 1814</dd></div><div><dt>Died</dt><dd>26 June 1853, Melbach, Germany</dd></div></dl>
   <ul><li>Came from Babenhausen, according to a Melbach church record.</li><li>Died at 38, when her son Franz was two. Her baby son Georg died 19 days later.</li></ul>
   <p><strong>Still looking for:</strong> her parents, and where she married Johannes.</p>
@@ -186,7 +187,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 </dialog>
 <dialog id="andreas" aria-labelledby="andreas-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="andreas-name">Andreas Hettchen</h2>
+  <h2 id="andreas-name" tabindex="-1" autofocus>Andreas Hettchen</h2>
   <dl><div><dt>Born</dt><dd>About 1783, Electoral Hesse, Germany</dd></div><div><dt>Died</dt><dd>Before April 1854</dd></div></dl>
   <ul><li>Came to Melbach from elsewhere in Hesse. In 1818 he was a miner in the Dorheim brown-coal mine.</li><li>Later became Melbach’s field guard, watching over the village’s crops.</li><li>Married Elisabeth Klee in Melbach on 26 December 1818.</li><li>Son of Conrad Hettchen and Elisabeth Riel.</li></ul>
   <p><strong>Still looking for:</strong> the village he came from. Its name is hard to read in both records that mention it.</p>
@@ -194,35 +195,35 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 </dialog>
 <dialog id="elisabeth" aria-labelledby="elisabeth-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="elisabeth-name">Elisabeth Klee</h2>
+  <h2 id="elisabeth-name" tabindex="-1" autofocus>Elisabeth Klee</h2>
   <dl><div><dt>Born</dt><dd>About 1780</dd></div><div><dt>Died</dt><dd>Before April 1854</dd></div></dl>
   <ul><li>Daughter of Nikolaus Klee and Juliana Schaubach.</li><li>Her brother Johannes Klee was a shepherd in Melbach.</li><li>Married Andreas in Melbach on 26 December 1818.</li></ul>
   <p class="records">Records: Melbach baptism and marriage registers</p>
 </dialog>
 <dialog id="hilberth" aria-labelledby="hilberth-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="hilberth-name">Hilberth Henry Becker</h2>
+  <h2 id="hilberth-name" tabindex="-1" autofocus>Hilberth Henry Becker</h2>
   <ul><li>Named as Edna’s father on her 1992 death certificate.</li></ul>
   <p><strong>Still looking for:</strong> almost everything else about him.</p>
   <p class="records">Records: Edna’s death certificate</p>
 </dialog>
 <dialog id="gertrude" aria-labelledby="gertrude-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="gertrude-name">Elizabeth Gertrude Bauer</h2>
+  <h2 id="gertrude-name" tabindex="-1" autofocus>Elizabeth Gertrude Bauer</h2>
   <ul><li>Named as Edna’s mother on her 1992 death certificate.</li></ul>
   <p><strong>Still looking for:</strong> almost everything else about her.</p>
   <p class="records">Records: Edna’s death certificate</p>
 </dialog>
 <dialog id="marion" aria-labelledby="marion-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="marion-name">Marion Blaine Montgomery</h2>
+  <h2 id="marion-name" tabindex="-1" autofocus>Marion Blaine Montgomery</h2>
   <dl><div><dt>Born</dt><dd>1898</dd></div><div><dt>Died</dt><dd>1964</dd></div></dl>
   <ul><li>Married Lura Boone. Their children included Virginia, William and Martha Sue.</li><li>Buried at Lakewood Memorial Park, Jackson, Mississippi.</li></ul>
   <p class="records">Records: Gravestone, obituary of his son William</p>
 </dialog>
 <dialog id="lura" aria-labelledby="lura-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="lura-name">Lura Agnes Boone</h2>
+  <h2 id="lura-name" tabindex="-1" autofocus>Lura Agnes Boone</h2>
   <dl><div><dt>Born</dt><dd>1900</dd></div></dl>
   <ul><li>Married Marion Montgomery. Their children included Virginia, William and Martha Sue.</li><li>Buried with Marion at Lakewood Memorial Park, Jackson, Mississippi.</li></ul>
   <p><strong>Still looking for:</strong> the year she died.</p>
