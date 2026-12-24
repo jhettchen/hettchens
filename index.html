@@ -38,17 +38,34 @@ footer{padding-bottom:32px;color:var(--soft);font-size:.875rem}
 .key .k-family::before{border-top:2px dotted var(--accent)}
 footer p{margin:0;max-width:70ch}
 @media (max-width:760px){
-  :root{--gap:22px}
-  main{overflow:visible;padding-top:28px}
-  .tree{margin:0;width:100%}
+  header{padding-top:28px}
+  h1{font-size:1.75rem}
+  header p{font-size:.9375rem;margin-top:8px}
+  main{flex:none;overflow:visible;padding-top:24px;padding-bottom:28px}
+  .tree{margin:0 auto;width:100%;max-width:520px}
+  .tree>.node{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;row-gap:32px;align-items:start}
   .node{display:block}
-  .card{width:auto}
-  .parents{padding-left:var(--gap)}
-  .parents::before{display:none}
-  .parents>li{padding:10px 0 0}
-  .parents>li::before,.parents>li:first-child::before,.parents>li:last-child::before{left:calc(var(--gap)/-2);width:calc(var(--gap)/2);top:0;bottom:auto;height:36px;border-width:0 0 2px 2px;border-radius:0 0 0 8px}
-  .parents>li:first-child::after{content:"";position:absolute;left:calc(var(--gap)/-2);top:36px;bottom:0;border-left:2px solid var(--line)}
-  .parents>li.family:has(+li.family)::after{border-left:2px dotted var(--accent)}
+  .g1,.g1>li,.g1>li>.node,.g2{display:contents}
+  .card{width:auto;padding:10px 12px;font-size:.9375rem;position:relative}
+  .card span{font-size:.8125rem}
+  .parents::before,.g1>li::before,.g1>li:first-child::before,.g1>li:last-child::before{content:none}
+  .living{text-align:center}
+  .tree>.node>.card{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+  .g1>li>.node>.card{grid-row:2}
+  .g2>li{grid-row:3;padding:0}
+  /* child to parents */
+  .tree>.node>.card::after,.g1>li:first-child>.node>.card::after{content:"";position:absolute;left:50%;top:100%;height:17px;border-left:2px solid var(--line)}
+  .g1>li>.node>.card::before{content:"";position:absolute;bottom:100%;height:16px;border:0 dotted var(--accent);border-top-width:2px}
+  .g1>li:first-child>.node>.card::before{left:50%;right:-7px;border-left-width:2px;border-top-left-radius:8px}
+  .g1>li:last-child>.node>.card::before{right:50%;left:-7px;border-right-width:2px;border-top-right-radius:8px}
+  /* father to his parents */
+  .g2>li:first-child::before{left:50%;width:0;top:-16px;bottom:auto;height:16px;border-width:0 0 0 2px;border-radius:0}
+  .g2>li:last-child::before{left:calc(-50% - 12px);right:50%;width:auto;top:-16px;bottom:auto;height:16px;border-width:2px 2px 0 0;border-radius:0 8px 0 0}
+  /* grandparents to great-grandparents */
+  .g3{padding-left:16px}
+  .g3>li{padding:10px 0 0}
+  .g3>li:first-child::before,.g3>li:last-child::before{left:-9px;width:9px;top:0;bottom:auto;height:32px;border-width:0 0 2px 2px;border-radius:0 0 0 8px}
+  .g3>li:first-child::after{content:"";position:absolute;left:-9px;top:20px;bottom:0;border-left:2px solid var(--line)}
 }
 </style>
 </head>
@@ -60,21 +77,21 @@ footer p{margin:0;max-width:70ch}
 <main>
   <div class="tree">
     <div class="node">
-      <div class="card living"><b>Living</b><span>Today’s generation</span></div>
-      <ul class="parents" aria-label="Parents">
+      <div class="card living"><b>Today’s generation</b><span>Living</span></div>
+      <ul class="parents g1" aria-label="Parents">
         <li class="family"><div class="node">
-          <div class="card living"><b>Living</b><span>Father</span></div>
-          <ul class="parents" aria-label="His parents">
+          <div class="card living"><b>Father</b><span>Living</span></div>
+          <ul class="parents g2" aria-label="His parents">
             <li class="family"><div class="node">
               <div class="card"><b>Henry Edwin “Ed” Hettchen</b><span>1927–2010</span></div>
-              <ul class="parents" aria-label="Ed’s parents">
+              <ul class="parents g3" aria-label="Ed’s parents">
                 <li><div class="node"><div class="card"><b>Henry Hettchen</b><span>1888–1980</span></div></div></li>
-                <li><div class="node"><div class="card"><b>Edna M. Hettchen</b><span>1896–1992 · maiden name not yet proven</span></div></div></li>
+                <li><div class="node"><div class="card"><b>Edna M. Hettchen</b><span>1896–1992</span><span>Maiden name not yet proven</span></div></div></li>
               </ul>
             </div></li>
             <li><div class="node">
               <div class="card"><b>Martha Sue Montgomery</b><span>1931–1984</span></div>
-              <ul class="parents" aria-label="Martha Sue’s parents">
+              <ul class="parents g3" aria-label="Martha Sue’s parents">
                 <li><div class="node"><div class="card"><b>Marion Blaine Montgomery</b><span>1898–1964</span></div></div></li>
                 <li><div class="node"><div class="card"><b>Lura Agnes Boone</b><span>Born 1900</span></div></div></li>
               </ul>
@@ -82,7 +99,7 @@ footer p{margin:0;max-width:70ch}
           </ul>
         </div></li>
         <li class="family"><div class="node">
-          <div class="card living"><b>Living</b><span>Mother</span></div>
+          <div class="card living"><b>Mother</b><span>Living</span></div>
         </div></li>
       </ul>
     </div>
