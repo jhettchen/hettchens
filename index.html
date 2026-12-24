@@ -38,41 +38,26 @@ footer{padding-bottom:32px;color:var(--soft);font-size:.875rem}
 .key .k-family::before{border-top:2px dotted var(--accent)}
 footer p{margin:0;max-width:70ch}
 @media (max-width:1180px){
+  /* top-down tree, wider than a phone: swipe sideways */
+  :root{--col:150px; --gap:24px; --drop:20px}
   header{padding-top:28px}
-  h1{font-size:1.75rem}
   header p{font-size:.9375rem;margin-top:8px}
-  main{flex:none;overflow:visible;padding-top:24px;padding-bottom:28px}
-  .tree{margin:0 auto;width:100%;max-width:520px}
-  .tree>.node{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:32px;align-items:start}
-  .node{display:block}
-  .g1,.g1>li,.g1>li>.node,.g2{display:contents}
-  .card{width:auto;padding:10px 12px;font-size:.9375rem;position:relative}
-  .card span{font-size:.8125rem}
-  .parents::before,.g1>li::before,.g1>li:first-child::before,.g1>li:last-child::before{content:none}
-  .living{text-align:center}
-  .tree>.node>.card{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+  main{flex:none;padding-top:28px;padding-bottom:32px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .tree>.node{display:grid;grid-template-columns:repeat(5,var(--col));column-gap:var(--gap);row-gap:calc(var(--drop)*2);align-items:stretch}
+  .parents,.parents>li,.parents>li>.node{display:contents}
+  .parents::before,.parents>li::before{content:none!important}
+  .card{position:relative;width:auto;grid-column:var(--c,1);padding:12px 14px}
   .g1>li>.node>.card{grid-row:2}
-  .g2>li{grid-row:3;padding:0}
-  /* child to parents */
-  .tree>.node>.card::after,.g1>li:first-child>.node>.card::after{content:"";position:absolute;left:50%;top:100%;height:17px;border-left:2px solid var(--line)}
-  .g1>li>.node>.card::before{content:"";position:absolute;bottom:100%;height:16px;border:0 dotted var(--accent);border-top-width:2px}
-  .g1>li:first-child>.node>.card::before{left:50%;right:-7px;border-left-width:2px;border-top-left-radius:8px}
-  .g1>li:last-child>.node>.card::before{right:50%;left:-7px;border-right-width:2px;border-top-right-radius:8px}
-  /* father to his parents */
-  .g2>li:first-child::before{left:50%;width:0;top:-16px;bottom:auto;height:16px;border-width:0 0 0 2px;border-radius:0}
-  .g2>li:last-child::before{left:calc(-50% - 12px);right:50%;width:auto;top:-16px;bottom:auto;height:16px;border-width:2px 2px 0 0;border-radius:0 8px 0 0}
-  /* grandparents to great-grandparents, and further back */
-  .g3,.g4,.g5,.g6{padding-left:16px}
-  .g3>li,.g4>li,.g5>li,.g6>li{padding:10px 0 0}
-  .g3>li:first-child::before,.g3>li:last-child::before,.g4>li:first-child::before,.g4>li:last-child::before,.g5>li:first-child::before,.g5>li:last-child::before,.g6>li:first-child::before,.g6>li:last-child::before{left:-9px;width:9px;top:0;bottom:auto;height:32px;border-width:0 0 2px 2px;border-radius:0 0 0 8px}
-  .g3>li:first-child::after,.g4>li:first-child::after,.g5>li:first-child::after,.g6>li:first-child::after{content:"";position:absolute;left:-9px;top:20px;bottom:0;border-left:2px solid var(--line)}
-}
-@media (max-width:400px){
-  .g3,.g4,.g5,.g6{padding-left:12px}
-  .g5 .card{padding:10px 8px}
-}
-@media (max-width:350px){
-  .g5 .card{font-size:.875rem}
+  .g2>li>.node>.card{grid-row:3}
+  .g3>li>.node>.card{grid-row:4}
+  .g4>li>.node>.card{grid-row:5}
+  .g5>li>.node>.card{grid-row:6}
+  .g6>li>.node>.card{grid-row:7}
+  /* child down to the bar, father straight below, mother along the bar */
+  .card:not(:last-child)::after{content:"";position:absolute;left:calc(50% - 1px);top:100%;height:calc(var(--drop) + 1px);border-left:2px solid var(--line)}
+  .parents>li>.node>.card::before{content:"";box-sizing:border-box;position:absolute;bottom:100%;right:calc(50% - 1px);width:calc((var(--col) + var(--gap))*var(--s,0) + 2px);height:calc(var(--drop) + 1px);border:0 solid var(--line);border-right-width:2px}
+  .parents>li:last-child>.node>.card::before{border-top-width:2px;border-top-right-radius:8px}
+  .parents>li.family>.node>.card::before{border-style:dotted;border-color:var(--accent)}
 }
 </style>
 </head>
@@ -99,34 +84,34 @@ footer p{margin:0;max-width:70ch}
                         <li><div class="node"><div class="card"><b>Johannes Hettchen</b><span>Born 1816</span></div>
                           <ul class="parents g6" aria-label="Johannes’s parents">
                             <li><div class="node"><div class="card"><b>Andreas Hettchen</b><span>Born about 1783</span></div></div></li>
-                            <li><div class="node"><div class="card"><b>Elisabeth Klee</b><span>Born about 1780</span></div></div></li>
+                            <li><div class="node"><div class="card" style="--c:2;--s:1"><b>Elisabeth Klee</b><span>Born about 1780</span></div></div></li>
                           </ul>
                         </div></li>
-                        <li><div class="node"><div class="card"><b>Amalia Pilger</b><span>1814–1853</span></div></div></li>
+                        <li><div class="node"><div class="card" style="--c:2;--s:1"><b>Amalia Pilger</b><span>1814–1853</span></div></div></li>
                       </ul>
                     </div></li>
-                    <li><div class="node"><div class="card"><b>Katherine Heiser</b><span>Born 1853</span></div></div></li>
+                    <li><div class="node"><div class="card" style="--c:2;--s:1"><b>Katherine Heiser</b><span>Born 1853</span></div></div></li>
                   </ul>
                 </div></li>
-                <li><div class="node"><div class="card"><b>Edna May Becker</b><span>1896–1992</span></div>
+                <li><div class="node"><div class="card" style="--c:3;--s:2"><b>Edna May Becker</b><span>1896–1992</span></div>
                   <ul class="parents g4" aria-label="Edna’s parents">
-                    <li><div class="node"><div class="card"><b>Hilberth Henry Becker</b><span>Dates unknown</span></div></div></li>
-                    <li><div class="node"><div class="card"><b>Elizabeth Gertrude Bauer</b><span>Dates unknown</span></div></div></li>
+                    <li><div class="node"><div class="card" style="--c:3"><b>Hilberth Henry Becker</b><span>Dates unknown</span></div></div></li>
+                    <li><div class="node"><div class="card" style="--c:4;--s:1"><b>Elizabeth Gertrude Bauer</b><span>Dates unknown</span></div></div></li>
                   </ul>
                 </div></li>
               </ul>
             </div></li>
             <li><div class="node">
-              <div class="card"><b>Martha Sue Montgomery</b><span>1931–1984</span></div>
+              <div class="card" style="--c:4;--s:3"><b>Martha Sue Montgomery</b><span>1931–1984</span></div>
               <ul class="parents g3" aria-label="Martha Sue’s parents">
-                <li><div class="node"><div class="card"><b>Marion Blaine Montgomery</b><span>1898–1964</span></div></div></li>
-                <li><div class="node"><div class="card"><b>Lura Agnes Boone</b><span>Born 1900</span></div></div></li>
+                <li><div class="node"><div class="card" style="--c:4"><b>Marion Blaine Montgomery</b><span>1898–1964</span></div></div></li>
+                <li><div class="node"><div class="card" style="--c:5;--s:1"><b>Lura Agnes Boone</b><span>Born 1900</span></div></div></li>
               </ul>
             </div></li>
           </ul>
         </div></li>
         <li class="family"><div class="node">
-          <div class="card living"><b>Mother</b><span>Living</span></div>
+          <div class="card living" style="--c:2;--s:1"><b>Mother</b><span>Living</span></div>
         </div></li>
       </ul>
     </div>
