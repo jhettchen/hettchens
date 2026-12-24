@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hettchen Family Tree</title>
-<meta name="description" content="Seven generations of the Hettchen family.">
+<meta name="description" content="The ancestors of Ed and Martha Sue Hettchen.">
 <style>
 :root{
   color-scheme:light;
-  --bg:#f7f4ee; --card:#fffdf9; --ink:#2b2a28; --soft:#66625b; --line:#9a9387; --edge:#e2dcd0; --accent:#3f62a8; --gap:clamp(20px,2.5vw,56px);
+  --bg:#f7f4ee; --card:#fffdf9; --ink:#2b2a28; --soft:#66625b; --line:#9a9387; --edge:#e2dcd0; --accent:#3f62a8; --gap:clamp(24px,3vw,56px);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
@@ -20,9 +20,12 @@ main{flex:1;display:flex;overflow-x:auto;padding:clamp(28px,5vh,56px) clamp(20px
 .tree{margin:auto}
 ul{list-style:none;margin:0;padding:0}
 .node{display:flex;align-items:center}
-.card{width:clamp(124px,10vw,212px);flex:none;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:12px}
+.card{width:clamp(128px,11.5vw,212px);flex:none;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:12px}
 .card b{display:block;font-weight:600;line-height:1.25}
 .card span{display:block;color:var(--soft);font-size:.875rem;margin-top:3px;font-variant-numeric:tabular-nums}
+button.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+button.card:hover{border-color:var(--line)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .living{background:transparent;border-style:dashed;border-color:var(--line)}
 .living b{color:var(--soft);font-weight:500}
 .parents{position:relative;padding-left:var(--gap)}
@@ -31,13 +34,27 @@ ul{list-style:none;margin:0;padding:0}
 .parents>li::before{content:"";position:absolute;left:calc(var(--gap)/-2);width:calc(var(--gap)/2);border:0 solid var(--line);border-left-width:2px}
 .parents>li:first-child::before{top:50%;bottom:0;border-top-width:2px;border-top-left-radius:8px}
 .parents>li:last-child::before{top:0;bottom:50%;border-bottom-width:2px;border-bottom-left-radius:8px}
-.parents>li.family::before{border-style:dotted;border-color:var(--accent)}
 footer{padding-bottom:32px;color:var(--soft);font-size:.875rem}
-.key{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:10px}
-.key span::before{content:"";display:inline-block;width:28px;margin-right:10px;vertical-align:middle;border-top:2px solid var(--line)}
-.key .k-family::before{border-top:2px dotted var(--accent)}
 footer p{margin:0;max-width:70ch}
-@media (max-width:1180px){
+html:has(dialog[open]){overflow:hidden}
+dialog{width:min(460px,calc(100vw - 40px));max-height:calc(100vh - 64px);overflow-y:auto;padding:28px;border:1px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(43,42,40,.45)}
+dialog h2{margin:0 44px 0 0;font:600 1.625rem/1.15 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;text-wrap:balance}
+dialog dl{margin:16px 0 0}
+dialog dl div{display:flex;gap:12px;padding:3px 0}
+dialog dt{flex:none;width:3em;color:var(--soft)}
+dialog dd{margin:0}
+dialog ul{list-style:disc;margin:16px 0 0;padding-left:1.2em}
+dialog li{margin:0 0 8px}
+dialog li,dialog p{text-wrap:pretty}
+dialog p{margin:16px 0 0}
+dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--soft);font-size:.875rem}
+.close{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:8px;background:none;color:var(--soft);font:1.75rem/1 ui-sans-serif,system-ui,sans-serif;cursor:pointer}
+.close:hover{color:var(--ink)}
+@media (max-width:600px){
+  dialog{width:100%;max-width:none;max-height:85vh;margin:auto 0 0;padding:24px 20px calc(28px + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:16px 16px 0 0}
+}
+@media (max-width:1060px){
   /* top-down tree, wider than a phone: swipe sideways */
   :root{--col:150px; --gap:24px; --drop:20px}
   header{padding-top:28px}
@@ -52,74 +69,176 @@ footer p{margin:0;max-width:70ch}
   .g3>li>.node>.card{grid-row:4}
   .g4>li>.node>.card{grid-row:5}
   .g5>li>.node>.card{grid-row:6}
-  .g6>li>.node>.card{grid-row:7}
   /* child down to the bar, father straight below, mother along the bar */
   .card:not(:last-child)::after{content:"";position:absolute;left:calc(50% - 1px);top:100%;height:calc(var(--drop) + 1px);border-left:2px solid var(--line)}
   .parents>li>.node>.card::before{content:"";box-sizing:border-box;position:absolute;bottom:100%;right:calc(50% - 1px);width:calc((var(--col) + var(--gap))*var(--s,0) + 2px);height:calc(var(--drop) + 1px);border:0 solid var(--line);border-right-width:2px}
   .parents>li:last-child>.node>.card::before{border-top-width:2px;border-top-right-radius:8px}
-  .parents>li.family>.node>.card::before{border-style:dotted;border-color:var(--accent)}
 }
 </style>
 </head>
 <body>
 <header>
   <h1>Hettchen Family Tree</h1>
-  <p>Seven generations, from today back to about 1780.</p>
+  <p>The ancestors of Ed and Martha Sue Hettchen, back to about 1780. Choose a name to learn more.</p>
 </header>
 <main>
   <div class="tree">
     <div class="node">
-      <div class="card living"><b>Today’s generation</b><span>Living</span></div>
-      <ul class="parents g1" aria-label="Parents">
-        <li class="family"><div class="node">
-          <div class="card living"><b>Father</b><span>Living</span></div>
-          <ul class="parents g2" aria-label="His parents">
-            <li class="family"><div class="node">
-              <div class="card"><b>Henry Edwin “Ed” Hettchen</b><span>1927–2010</span></div>
-              <ul class="parents g3" aria-label="Ed’s parents">
-                <li><div class="node"><div class="card"><b>Henry Hettchen</b><span>1888–1980</span></div>
-                  <ul class="parents g4" aria-label="Henry’s parents">
-                    <li><div class="node"><div class="card"><b>Franz (Frank) Hettchen</b><span>1850–1900</span></div>
-                      <ul class="parents g5" aria-label="Franz’s parents">
-                        <li><div class="node"><div class="card"><b>Johannes Hettchen</b><span>Born 1816</span></div>
-                          <ul class="parents g6" aria-label="Johannes’s parents">
-                            <li><div class="node"><div class="card"><b>Andreas Hettchen</b><span>Born about 1783</span></div></div></li>
-                            <li><div class="node"><div class="card" style="--c:2;--s:1"><b>Elisabeth Klee</b><span>Born about 1780</span></div></div></li>
-                          </ul>
-                        </div></li>
-                        <li><div class="node"><div class="card" style="--c:2;--s:1"><b>Amalia Pilger</b><span>1814–1853</span></div></div></li>
+      <div class="card living"><b>Children of Ed and Martha Sue</b><span>Living</span></div>
+      <ul class="parents g1" aria-label="Their parents">
+        <li><div class="node"><button class="card" type="button" data-person="ed" aria-haspopup="dialog"><b>Henry Edwin “Ed” Hettchen</b><span>1927–2010</span></button>
+          <ul class="parents g2" aria-label="Ed’s parents">
+            <li><div class="node"><button class="card" type="button" data-person="henry" aria-haspopup="dialog"><b>Henry Hettchen</b><span>1888–1980</span></button>
+              <ul class="parents g3" aria-label="Henry’s parents">
+                <li><div class="node"><button class="card" type="button" data-person="franz" aria-haspopup="dialog"><b>Franz (Frank) Hettchen</b><span>1850–1900</span></button>
+                  <ul class="parents g4" aria-label="Franz’s parents">
+                    <li><div class="node"><button class="card" type="button" data-person="johannes" aria-haspopup="dialog"><b>Johannes Hettchen</b><span>Born 1816</span></button>
+                      <ul class="parents g5" aria-label="Johannes’s parents">
+                        <li><div class="node"><button class="card" type="button" data-person="andreas" aria-haspopup="dialog"><b>Andreas Hettchen</b><span>Born about 1783</span></button></div></li>
+                        <li><div class="node"><button class="card" type="button" data-person="elisabeth" aria-haspopup="dialog" style="--c:2;--s:1"><b>Elisabeth Klee</b><span>Born about 1780</span></button></div></li>
                       </ul>
                     </div></li>
-                    <li><div class="node"><div class="card" style="--c:2;--s:1"><b>Katherine Heiser</b><span>Born 1853</span></div></div></li>
+                    <li><div class="node"><button class="card" type="button" data-person="amalia" aria-haspopup="dialog" style="--c:2;--s:1"><b>Amalia Pilger</b><span>1814–1853</span></button></div></li>
                   </ul>
                 </div></li>
-                <li><div class="node"><div class="card" style="--c:3;--s:2"><b>Edna May Becker</b><span>1896–1992</span></div>
-                  <ul class="parents g4" aria-label="Edna’s parents">
-                    <li><div class="node"><div class="card" style="--c:3"><b>Hilberth Henry Becker</b><span>Dates unknown</span></div></div></li>
-                    <li><div class="node"><div class="card" style="--c:4;--s:1"><b>Elizabeth Gertrude Bauer</b><span>Dates unknown</span></div></div></li>
-                  </ul>
-                </div></li>
+                <li><div class="node"><button class="card" type="button" data-person="katherine" aria-haspopup="dialog" style="--c:2;--s:1"><b>Katherine Heiser</b><span>Born 1853</span></button></div></li>
               </ul>
             </div></li>
-            <li><div class="node">
-              <div class="card" style="--c:4;--s:3"><b>Martha Sue Montgomery</b><span>1931–1984</span></div>
-              <ul class="parents g3" aria-label="Martha Sue’s parents">
-                <li><div class="node"><div class="card" style="--c:4"><b>Marion Blaine Montgomery</b><span>1898–1964</span></div></div></li>
-                <li><div class="node"><div class="card" style="--c:5;--s:1"><b>Lura Agnes Boone</b><span>Born 1900</span></div></div></li>
+            <li><div class="node"><button class="card" type="button" data-person="edna" aria-haspopup="dialog" style="--c:3;--s:2"><b>Edna May Becker</b><span>1896–1992</span></button>
+              <ul class="parents g3" aria-label="Edna’s parents">
+                <li><div class="node"><button class="card" type="button" data-person="hilberth" aria-haspopup="dialog" style="--c:3"><b>Hilberth Henry Becker</b><span>Dates unknown</span></button></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="gertrude" aria-haspopup="dialog" style="--c:4;--s:1"><b>Elizabeth Gertrude Bauer</b><span>Dates unknown</span></button></div></li>
               </ul>
             </div></li>
           </ul>
         </div></li>
-        <li class="family"><div class="node">
-          <div class="card living" style="--c:2;--s:1"><b>Mother</b><span>Living</span></div>
+        <li><div class="node"><button class="card" type="button" data-person="martha" aria-haspopup="dialog" style="--c:4;--s:3"><b>Martha Sue Montgomery</b><span>1931–1984</span></button>
+          <ul class="parents g2" aria-label="Martha Sue’s parents">
+            <li><div class="node"><button class="card" type="button" data-person="marion" aria-haspopup="dialog" style="--c:4"><b>Marion Blaine Montgomery</b><span>1898–1964</span></button></div></li>
+            <li><div class="node"><button class="card" type="button" data-person="lura" aria-haspopup="dialog" style="--c:5;--s:1"><b>Lura Agnes Boone</b><span>Born 1900</span></button></div></li>
+          </ul>
         </div></li>
       </ul>
     </div>
   </div>
 </main>
 <footer>
-  <div class="key"><span>Supported by records</span><span class="k-family">Known from family</span></div>
-  <p>Names and dates of living relatives are left out for their privacy.</p>
+  <p>Every connection shown here is supported by at least one record. Living relatives aren’t named, for their privacy.</p>
 </footer>
+<dialog id="ed" aria-labelledby="ed-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="ed-name">Henry Edwin “Ed” Hettchen</h2>
+  <dl><div><dt>Born</dt><dd>28 July 1927, Maryland</dd></div><div><dt>Died</dt><dd>5 December 2010</dd></div></dl>
+  <ul><li>Grew up in Towson, Maryland, and was working as a television repairman there in 1950.</li><li>His obituary says he served two years in the Marines after World War II, then spent more than 30 years as an electronics technician at Westinghouse.</li><li>The family remembers him as its historian. He spent years researching the Hettchens in the 1990s and 2000s.</li><li>Buried at Parkwood Cemetery, Baltimore.</li></ul>
+  <p class="records">Records: 1950 census, obituary, gravestone, family memory</p>
+</dialog>
+<dialog id="martha" aria-labelledby="martha-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="martha-name">Martha Sue Montgomery</h2>
+  <dl><div><dt>Born</dt><dd>1 April 1931</dd></div><div><dt>Died</dt><dd>16 November 1984</dd></div></dl>
+  <ul><li>Ed’s obituary says they met through a church club in Baltimore.</li><li>Daughter of Marion and Lura Montgomery, and sister of Virginia and William.</li><li>Shares a gravestone with Ed at Parkwood Cemetery, Baltimore.</li></ul>
+  <p class="records">Records: Maryland death index, gravestone, obituaries of Ed and of her brother William</p>
+</dialog>
+<dialog id="henry" aria-labelledby="henry-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="henry-name">Henry Hettchen</h2>
+  <dl><div><dt>Born</dt><dd>19 June 1888, Highlandtown, Maryland</dd></div><div><dt>Died</dt><dd>31 October 1980, Towson, Maryland</dd></div></dl>
+  <ul><li>Worked as an electrician for the Baltimore and Ohio Railroad.</li><li>Served in the U.S. Army from 1917 to 1919. He was a corporal and spent a year overseas, including the battles of St. Mihiel and Meuse-Argonne.</li><li>In 1917 he was supporting his widowed mother.</li><li>Buried at Parkwood Cemetery, Baltimore.</li></ul>
+  <p class="records">Records: 1900 and 1950 censuses, 1917 and 1942 draft cards, Maryland war service record, death certificate</p>
+</dialog>
+<dialog id="edna" aria-labelledby="edna-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="edna-name">Edna May Becker</h2>
+  <dl><div><dt>Born</dt><dd>16 September 1896, Maryland</dd></div><div><dt>Died</dt><dd>9 April 1992, Ellicott City, Maryland</dd></div></dl>
+  <ul><li>Worked as a nurse’s aide in 1950.</li><li>Lived to 95.</li><li>Buried with Henry at Parkwood Cemetery, Baltimore.</li></ul>
+  <p class="records">Records: 1950 census, death certificate, gravestone</p>
+</dialog>
+<dialog id="franz" aria-labelledby="franz-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="franz-name">Franz (Frank) Hettchen</h2>
+  <dl><div><dt>Born</dt><dd>18 July 1850, Melbach, Germany</dd></div><div><dt>Died</dt><dd>December 1900, Baltimore, Maryland</dd></div></dl>
+  <ul><li>Baptized Franz in Melbach, a village in Hesse. He was known as Frank in America.</li><li>Came to the United States in 1867, at about 17.</li><li>Worked as a butcher. His funeral notice says he ran a shop on Eastern Avenue, near Highlandtown, for many years.</li><li>Buried at Mount Carmel Cemetery, Baltimore.</li></ul>
+  <p class="records">Records: Melbach baptism register, 1900 census, death certificate, funeral notice</p>
+</dialog>
+<dialog id="katherine" aria-labelledby="katherine-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="katherine-name">Katherine Heiser</h2>
+  <dl><div><dt>Born</dt><dd>September 1853, Germany</dd></div><div><dt>Died</dt><dd>After 1917</dd></div></dl>
+  <ul><li>Married Frank in about 1872.</li><li>Had seven children. Six were living in 1900.</li><li>After Frank died, she lived with their sons in Baltimore County.</li></ul>
+  <p><strong>Still looking for:</strong> when she arrived in America, and when she died.</p>
+  <p class="records">Records: 1900 and 1910 censuses, Henry’s 1917 draft card, Henry’s Social Security record</p>
+</dialog>
+<dialog id="johannes" aria-labelledby="johannes-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="johannes-name">Johannes Hettchen</h2>
+  <dl><div><dt>Born</dt><dd>8 June 1816, Melbach, Germany</dd></div></dl>
+  <ul><li>Worked as a linen weaver in Melbach.</li><li>Lost his first wife, Amalia, in 1853. He married Margaretha Kost on 17 April 1854.</li></ul>
+  <p><strong>Still looking for:</strong> where he spent his later years, and when he died.</p>
+  <p class="records">Records: Melbach baptism, marriage and death registers</p>
+</dialog>
+<dialog id="amalia" aria-labelledby="amalia-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="amalia-name">Amalia Pilger</h2>
+  <dl><div><dt>Born</dt><dd>About 25 September 1814</dd></div><div><dt>Died</dt><dd>26 June 1853, Melbach, Germany</dd></div></dl>
+  <ul><li>Came from Babenhausen, according to a Melbach church record.</li><li>Died at 38, when her son Franz was two. Her baby son Georg died 19 days later.</li></ul>
+  <p><strong>Still looking for:</strong> her parents, and where she married Johannes.</p>
+  <p class="records">Records: Melbach baptism and death registers</p>
+</dialog>
+<dialog id="andreas" aria-labelledby="andreas-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="andreas-name">Andreas Hettchen</h2>
+  <dl><div><dt>Born</dt><dd>About 1783, Electoral Hesse, Germany</dd></div><div><dt>Died</dt><dd>Before April 1854</dd></div></dl>
+  <ul><li>Came to Melbach from elsewhere in Hesse. In 1818 he was a miner in the Dorheim brown-coal mine.</li><li>Later became Melbach’s field guard, watching over the village’s crops.</li><li>Married Elisabeth Klee in Melbach on 26 December 1818.</li><li>Son of Conrad Hettchen and Elisabeth Riel.</li></ul>
+  <p><strong>Still looking for:</strong> the village he came from. Its name is hard to read in both records that mention it.</p>
+  <p class="records">Records: Melbach baptism and marriage registers</p>
+</dialog>
+<dialog id="elisabeth" aria-labelledby="elisabeth-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="elisabeth-name">Elisabeth Klee</h2>
+  <dl><div><dt>Born</dt><dd>About 1780</dd></div><div><dt>Died</dt><dd>Before April 1854</dd></div></dl>
+  <ul><li>Daughter of Nikolaus Klee and Juliana Schaubach.</li><li>Her brother Johannes Klee was a shepherd in Melbach.</li><li>Married Andreas in Melbach on 26 December 1818.</li></ul>
+  <p class="records">Records: Melbach baptism and marriage registers</p>
+</dialog>
+<dialog id="hilberth" aria-labelledby="hilberth-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="hilberth-name">Hilberth Henry Becker</h2>
+  <ul><li>Named as Edna’s father on her 1992 death certificate.</li></ul>
+  <p><strong>Still looking for:</strong> almost everything else about him.</p>
+  <p class="records">Records: Edna’s death certificate</p>
+</dialog>
+<dialog id="gertrude" aria-labelledby="gertrude-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="gertrude-name">Elizabeth Gertrude Bauer</h2>
+  <ul><li>Named as Edna’s mother on her 1992 death certificate.</li></ul>
+  <p><strong>Still looking for:</strong> almost everything else about her.</p>
+  <p class="records">Records: Edna’s death certificate</p>
+</dialog>
+<dialog id="marion" aria-labelledby="marion-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="marion-name">Marion Blaine Montgomery</h2>
+  <dl><div><dt>Born</dt><dd>1898</dd></div><div><dt>Died</dt><dd>1964</dd></div></dl>
+  <ul><li>Married Lura Boone. Their children included Virginia, William and Martha Sue.</li><li>Buried at Lakewood Memorial Park, Jackson, Mississippi.</li></ul>
+  <p class="records">Records: Gravestone, obituary of his son William</p>
+</dialog>
+<dialog id="lura" aria-labelledby="lura-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="lura-name">Lura Agnes Boone</h2>
+  <dl><div><dt>Born</dt><dd>1900</dd></div></dl>
+  <ul><li>Married Marion Montgomery. Their children included Virginia, William and Martha Sue.</li><li>Buried with Marion at Lakewood Memorial Park, Jackson, Mississippi.</li></ul>
+  <p><strong>Still looking for:</strong> the year she died.</p>
+  <p class="records">Records: Gravestone, obituary of her son William</p>
+</dialog>
+<script>
+document.querySelectorAll('[data-person]').forEach(function(card){
+  card.addEventListener('click',function(){document.getElementById(card.dataset.person).showModal()});
+});
+document.querySelectorAll('dialog').forEach(function(d){
+  d.querySelector('.close').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){
+    var r=d.getBoundingClientRect();
+    if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();
+  });
+});
+</script>
 </body>
 </html>
