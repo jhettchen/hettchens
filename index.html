@@ -61,7 +61,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   header{padding-top:28px}
   header p{font-size:.9375rem;margin-top:8px}
   main{flex:none;padding-top:28px;padding-bottom:32px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-  .tree>.node{display:grid;grid-template-columns:repeat(5,var(--col));column-gap:var(--gap);row-gap:calc(var(--drop)*2);align-items:stretch}
+  .tree>.node{display:grid;grid-template-columns:repeat(10,var(--col));column-gap:var(--gap);row-gap:calc(var(--drop)*2);align-items:stretch}
   .parents,.parents>li,.parents>li>.node{display:contents}
   .parents::before,.parents>li::before{content:none!important}
   .card{position:relative;width:auto;grid-column:var(--c,1);padding:12px 14px}
@@ -113,10 +113,35 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
             </div></li>
           </ul>
         </div></li>
-        <li><div class="node"><button class="card" type="button" data-person="martha" aria-haspopup="dialog" style="--c:4;--s:3"><b>Martha Sue Montgomery</b><span>1931–1984</span></button>
+        <li><div class="node"><button class="card" type="button" data-person="martha" aria-haspopup="dialog" style="--c:5;--s:4"><b>Martha Sue Montgomery</b><span>1931–1984</span></button>
           <ul class="parents g2" aria-label="Martha Sue’s parents">
-            <li><div class="node"><button class="card" type="button" data-person="marion" aria-haspopup="dialog" style="--c:4"><b>Marion Blaine Montgomery</b><span>1898–1964</span></button></div></li>
-            <li><div class="node"><button class="card" type="button" data-person="lura" aria-haspopup="dialog" style="--c:5;--s:1"><b>Lura Agnes Boone</b><span>Born 1900</span></button></div></li>
+            <li><div class="node"><button class="card" type="button" data-person="marion" aria-haspopup="dialog" style="--c:5"><b>Marion Blaine Montgomery</b><span>1898–1964</span></button>
+              <ul class="parents g3" aria-label="Marion’s parents">
+                <li><div class="node"><button class="card" type="button" data-person="drm" aria-haspopup="dialog" style="--c:5"><b>Dr. William R. Montgomery</b><span>1832–1914</span></button></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="ellen" aria-haspopup="dialog" style="--c:6;--s:1"><b>Ellen Virginia Holloway</b><span>1863–1938</span></button></div></li>
+              </ul>
+            </div></li>
+            <li><div class="node"><button class="card" type="button" data-person="lura" aria-haspopup="dialog" style="--c:7;--s:2"><b>Lura Agnes Boone</b><span>Born 1900</span></button>
+              <ul class="parents g3" aria-label="Lura’s parents">
+                <li><div class="node"><button class="card" type="button" data-person="wrboone" aria-haspopup="dialog" style="--c:7"><b>William Robert Boone</b><span>1869–1921</span></button>
+                  <ul class="parents g4" aria-label="William Robert’s parents">
+                    <li><div class="node"><button class="card" type="button" data-person="etheldred" aria-haspopup="dialog" style="--c:7"><b>Etheldred D. Boone</b><span>1839–1873</span></button>
+                      <ul class="parents g5" aria-label="Etheldred’s parents">
+                        <li><div class="node"><button class="card" type="button" data-person="williamb" aria-haspopup="dialog" style="--c:7"><b>William Boone</b><span>1809–1873</span></button></div></li>
+                        <li><div class="node"><button class="card" type="button" data-person="mary" aria-haspopup="dialog" style="--c:8;--s:1"><b>Mary Alsobrooks</b><span>1808–1858</span></button></div></li>
+                      </ul>
+                    </div></li>
+                    <li><div class="node"><button class="card" type="button" data-person="marthat" aria-haspopup="dialog" style="--c:8;--s:1"><b>Martha Matilda Turner</b><span>1850–1928</span></button></div></li>
+                  </ul>
+                </div></li>
+                <li><div class="node"><button class="card" type="button" data-person="lois" aria-haspopup="dialog" style="--c:9;--s:2"><b>Lois Uffelman</b><span>1880–1911</span></button>
+                  <ul class="parents g4" aria-label="Lois’s parents">
+                    <li><div class="node"><button class="card" type="button" data-person="uffelman" aria-haspopup="dialog" style="--c:9"><b>John H. Uffelman</b><span>1850–1921</span></button></div></li>
+                    <li><div class="node"><button class="card" type="button" data-person="theodosia" aria-haspopup="dialog" style="--c:10;--s:1"><b>Theodosia Sizemore</b><span>1858–1941</span></button></div></li>
+                  </ul>
+                </div></li>
+              </ul>
+            </div></li>
           </ul>
         </div></li>
       </ul>
@@ -136,9 +161,9 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 <dialog id="martha" aria-labelledby="martha-name">
   <button class="close" type="button" aria-label="Close">×</button>
   <h2 id="martha-name" tabindex="-1" autofocus>Martha Sue Montgomery</h2>
-  <dl><div><dt>Born</dt><dd>1 April 1931</dd></div><div><dt>Died</dt><dd>16 November 1984</dd></div></dl>
-  <ul><li>Ed’s obituary says they met through a church club in Baltimore.</li><li>Daughter of Marion and Lura Montgomery, and sister of Virginia and William.</li><li>Shares a gravestone with Ed at Parkwood Cemetery, Baltimore.</li></ul>
-  <p class="records">Records: Maryland death index, gravestone, obituaries of Ed and of her brother William</p>
+  <dl><div><dt>Born</dt><dd>1 April 1931, Potts Camp, Mississippi</dd></div><div><dt>Died</dt><dd>16 November 1984</dd></div></dl>
+  <ul><li>Lived in Calhoun City, Mississippi, as a child, and in Jackson, Mississippi, at 19.</li><li>Ed’s obituary says they met through a church club in Baltimore.</li><li>Sister of Virginia and William.</li><li>Shares a gravestone with Ed at Parkwood Cemetery, Baltimore.</li></ul>
+  <p class="records">Records: 1940 and 1950 censuses, Social Security record, Maryland death index, gravestone, obituaries of Ed and of her brother William</p>
 </dialog>
 <dialog id="henry" aria-labelledby="henry-name">
   <button class="close" type="button" aria-label="Close">×</button>
@@ -217,17 +242,91 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 <dialog id="marion" aria-labelledby="marion-name">
   <button class="close" type="button" aria-label="Close">×</button>
   <h2 id="marion-name" tabindex="-1" autofocus>Marion Blaine Montgomery</h2>
-  <dl><div><dt>Born</dt><dd>1898</dd></div><div><dt>Died</dt><dd>1964</dd></div></dl>
-  <ul><li>Married Lura Boone. Their children included Virginia, William and Martha Sue.</li><li>Buried at Lakewood Memorial Park, Jackson, Mississippi.</li></ul>
-  <p class="records">Records: Gravestone, obituary of his son William</p>
+  <dl><div><dt>Born</dt><dd>10 March 1898, Mississippi</dd></div><div><dt>Died</dt><dd>1964</dd></div></dl>
+  <ul><li>Worked as a civil engineer. In 1950 he was with a dam construction company.</li><li>Married Lura Boone. Their children included Virginia, William and Martha Sue.</li><li>Lived in Potts Camp, Calhoun City and Jackson, Mississippi.</li><li>Buried at Lakewood Memorial Park, Jackson, Mississippi.</li></ul>
+  <p class="records">Records: 1900 to 1950 censuses, World War I draft card, gravestone, obituaries of his mother and of his son William</p>
 </dialog>
 <dialog id="lura" aria-labelledby="lura-name">
   <button class="close" type="button" aria-label="Close">×</button>
   <h2 id="lura-name" tabindex="-1" autofocus>Lura Agnes Boone</h2>
-  <dl><div><dt>Born</dt><dd>1900</dd></div></dl>
-  <ul><li>Married Marion Montgomery. Their children included Virginia, William and Martha Sue.</li><li>Buried with Marion at Lakewood Memorial Park, Jackson, Mississippi.</li></ul>
-  <p><strong>Still looking for:</strong> the year she died.</p>
-  <p class="records">Records: Gravestone, obituary of her son William</p>
+  <dl><div><dt>Born</dt><dd>16 December 1900, Erin, Tennessee</dd></div></dl>
+  <ul><li>Grew up in Erin, the oldest of the children in her parents’ home in 1910.</li><li>Married Marion Montgomery. Their children included Virginia, William and Martha Sue.</li><li>Buried with Marion at Lakewood Memorial Park, Jackson, Mississippi.</li></ul>
+  <p><strong>Still looking for:</strong> firm agreement on the year she died.</p>
+  <p class="records">Records: 1910, 1930 and 1950 censuses, her father’s 1913 biography, Social Security record, gravestone</p>
+</dialog>
+<dialog id="drm" aria-labelledby="drm-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="drm-name" tabindex="-1" autofocus>Dr. William R. Montgomery</h2>
+  <dl><div><dt>Born</dt><dd>10 April 1832, Tennessee</dd></div><div><dt>Died</dt><dd>20 February 1914, Cornersville, Mississippi</dd></div></dl>
+  <ul><li>A country doctor who practiced at Cornersville for more than 50 years.</li><li>Served four years as a surgeon in the Confederate army, according to his gravestone.</li><li>Marion was born when he was 65.</li></ul>
+  <p><strong>Still looking for:</strong> firm proof of who his parents were.</p>
+  <p class="records">Records: 1900 and 1910 censuses, gravestone, his wife’s obituary</p>
+</dialog>
+<dialog id="ellen" aria-labelledby="ellen-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="ellen-name" tabindex="-1" autofocus>Ellen Virginia Holloway</h2>
+  <dl><div><dt>Born</dt><dd>6 November 1863, Cornersville, Mississippi</dd></div><div><dt>Died</dt><dd>22 February 1938, Hickory Flat, Mississippi</dd></div></dl>
+  <ul><li>Known as Virginia.</li><li>Served as postmaster for 20 years.</li><li>Marion was her only child. She was living with his family in Potts Camp in 1930.</li></ul>
+  <p><strong>Still looking for:</strong> her parents.</p>
+  <p class="records">Records: 1900, 1910 and 1930 censuses, gravestone, obituary</p>
+</dialog>
+<dialog id="wrboone" aria-labelledby="wrboone-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="wrboone-name" tabindex="-1" autofocus>William Robert Boone</h2>
+  <dl><div><dt>Born</dt><dd>13 August 1869, Erin, Tennessee</dd></div><div><dt>Died</dt><dd>1 November 1921, Erin, Tennessee</dd></div></dl>
+  <ul><li>Lost an arm in a railroad accident at 18, according to his biography.</li><li>Went on to be county school superintendent, and was first elected trustee of Houston County in 1898. He was trustee when he died.</li><li>Married Lois Uffelman in 1900. After she died, he married her sister Elvira in 1912.</li></ul>
+  <p class="records">Records: 1910 census, 1913 biography, death certificate, gravestone</p>
+</dialog>
+<dialog id="lois" aria-labelledby="lois-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="lois-name" tabindex="-1" autofocus>Lois Uffelman</h2>
+  <dl><div><dt>Born</dt><dd>About 1880, near Erin, Tennessee</dd></div><div><dt>Died</dt><dd>14 July 1911, Erin, Tennessee</dd></div></dl>
+  <ul><li>Married William Robert Boone in 1900.</li><li>Had seven children, including Lura, and died in her early thirties.</li><li>Buried at Erin Oak Hill Cemetery.</li></ul>
+  <p class="records">Records: 1910 census, death record, gravestone, her husband’s biography</p>
+</dialog>
+<dialog id="etheldred" aria-labelledby="etheldred-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="etheldred-name" tabindex="-1" autofocus>Etheldred D. Boone</h2>
+  <dl><div><dt>Born</dt><dd>16 November 1839, Erin, Tennessee</dd></div><div><dt>Died</dt><dd>5 August 1873</dd></div></dl>
+  <ul><li>Served in Company B, 14th Tennessee Infantry, in the Confederate army, and was seriously wounded.</li><li>Accounts differ on where. His son’s biography says Gettysburg. A man from his company wrote that Etheldred told him it was Malvern Hill.</li><li>Kept a store in Erin after the war.</li><li>Died a day after his father, William.</li></ul>
+  <p><strong>Still looking for:</strong> his widow’s pension file, which may settle where he was wounded.</p>
+  <p class="records">Records: His son’s 1913 biography and death certificate, a 1909 letter, gravestone</p>
+</dialog>
+<dialog id="marthat" aria-labelledby="marthat-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="marthat-name" tabindex="-1" autofocus>Martha Matilda Turner</h2>
+  <dl><div><dt>Born</dt><dd>15 September 1850, Humphreys County, Tennessee</dd></div><div><dt>Died</dt><dd>7 May 1928, Houston County, Tennessee</dd></div></dl>
+  <ul><li>Widowed at 22 with two small children.</li><li>Bought property in her own name and ran a hotel in Erin.</li></ul>
+  <p class="records">Records: Death certificate, her son’s 1913 biography, a family history based on local deeds</p>
+</dialog>
+<dialog id="uffelman" aria-labelledby="uffelman-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="uffelman-name" tabindex="-1" autofocus>John H. Uffelman</h2>
+  <dl><div><dt>Born</dt><dd>27 November 1850, Beaver County, Pennsylvania</dd></div><div><dt>Died</dt><dd>26 January 1921, Erin, Tennessee</dd></div></dl>
+  <ul><li>Both of his parents were born in Germany.</li><li>Came to Wells Creek, near Erin, with his family in 1867, and farmed there.</li><li>Married Theodosia Sizemore in 1879.</li></ul>
+  <p><strong>Still looking for:</strong> where in Germany his parents came from.</p>
+  <p class="records">Records: Death certificate, gravestone, family history</p>
+</dialog>
+<dialog id="theodosia" aria-labelledby="theodosia-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="theodosia-name" tabindex="-1" autofocus>Theodosia Sizemore</h2>
+  <dl><div><dt>Born</dt><dd>8 April 1858, Greensboro, Mississippi</dd></div><div><dt>Died</dt><dd>28 January 1941, Erin, Tennessee</dd></div></dl>
+  <ul><li>Known as Dosia.</li><li>Lost her father during the Civil War, when she was six.</li><li>Moved to Tennessee with her mother in 1867.</li></ul>
+  <p class="records">Records: Death certificate, gravestone, family history</p>
+</dialog>
+<dialog id="williamb" aria-labelledby="williamb-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="williamb-name" tabindex="-1" autofocus>William Boone</h2>
+  <dl><div><dt>Born</dt><dd>15 June 1809, North Carolina</dd></div><div><dt>Died</dt><dd>4 August 1873</dd></div></dl>
+  <ul><li>A farmer near Erin, Tennessee.</li><li>Son of the family’s first settler there, a North Carolina man remembered as “Uncle Dreddy” Boone.</li><li>Buried with Mary at Lockhart Cemetery, Erin.</li></ul>
+  <p class="records">Records: 1850 and 1860 censuses, gravestone, his grandson’s 1913 biography</p>
+</dialog>
+<dialog id="mary" aria-labelledby="mary-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="mary-name" tabindex="-1" autofocus>Mary Alsobrooks</h2>
+  <dl><div><dt>Born</dt><dd>1 March 1808, North Carolina</dd></div><div><dt>Died</dt><dd>26 April 1858</dd></div></dl>
+  <ul><li>Called Polly in her grandson’s biography.</li><li>Shares a gravestone with William at Lockhart Cemetery, Erin. It spells her name “Marry”.</li></ul>
+  <p class="records">Records: 1850 census, gravestone, her grandson’s 1913 biography</p>
 </dialog>
 <script>
 document.querySelectorAll('[data-person]').forEach(function(card){
