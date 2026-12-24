@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hettchen Family Tree</title>
-<meta name="description" content="The ancestors of Ed and Martha Sue Hettchen.">
+<meta name="description" content="The ancestors of Ed and Martha Sue Hettchen, back to the 1770s.">
 <style>
 :root{
   color-scheme:light;
@@ -70,6 +70,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   .g3>li>.node>.card{grid-row:4}
   .g4>li>.node>.card{grid-row:5}
   .g5>li>.node>.card{grid-row:6}
+  .g6>li>.node>.card{grid-row:7}
   /* child down to the bar, father straight below, mother along the bar */
   .card:not(:last-child)::after{content:"";position:absolute;left:calc(50% - 1px);top:100%;height:calc(var(--drop) + 1px);border-left:2px solid var(--line)}
   .parents>li>.node>.card::before{content:"";box-sizing:border-box;position:absolute;bottom:100%;right:calc(50% - 1px);width:calc((var(--col) + var(--gap))*var(--s,0) + 2px);height:calc(var(--drop) + 1px);border:0 solid var(--line);border-right-width:2px}
@@ -80,7 +81,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 <body>
 <header>
   <h1>Hettchen Family Tree</h1>
-  <p>The ancestors of Ed and Martha Sue Hettchen, back to about 1780. Choose a name to learn more.</p>
+  <p>The ancestors of Ed and Martha Sue Hettchen, back to the 1770s. Choose a name to learn more.</p>
 </header>
 <main>
   <div class="tree">
@@ -127,7 +128,11 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
                   <ul class="parents g4" aria-label="William Robert’s parents">
                     <li><div class="node"><button class="card" type="button" data-person="etheldred" aria-haspopup="dialog" style="--c:7"><b>Etheldred D. Boone</b><span>1839–1873</span></button>
                       <ul class="parents g5" aria-label="Etheldred’s parents">
-                        <li><div class="node"><button class="card" type="button" data-person="williamb" aria-haspopup="dialog" style="--c:7"><b>William Boone</b><span>1809–1873</span></button></div></li>
+                        <li><div class="node"><button class="card" type="button" data-person="williamb" aria-haspopup="dialog" style="--c:7"><b>William Boone</b><span>1809–1873</span></button>
+                          <ul class="parents g6" aria-label="William’s parents">
+                            <li><div class="node"><button class="card" type="button" data-person="dred" aria-haspopup="dialog" style="--c:7"><b>Etheldred Boone</b><span>About 1776 – after 1850</span></button></div></li>
+                          </ul>
+                        </div></li>
                         <li><div class="node"><button class="card" type="button" data-person="mary" aria-haspopup="dialog" style="--c:8;--s:1"><b>Mary Alsobrooks</b><span>1808–1858</span></button></div></li>
                       </ul>
                     </div></li>
@@ -288,9 +293,8 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   <button class="close" type="button" aria-label="Close">×</button>
   <h2 id="etheldred-name" tabindex="-1" autofocus>Etheldred D. Boone</h2>
   <dl><div><dt>Born</dt><dd>16 November 1839, Erin, Tennessee</dd></div><div><dt>Died</dt><dd>5 August 1873</dd></div></dl>
-  <ul><li>Served in Company B, 14th Tennessee Infantry, in the Confederate army, and was seriously wounded.</li><li>Accounts differ on where. His son’s biography says Gettysburg. A man from his company wrote that Etheldred told him it was Malvern Hill.</li><li>Kept a store in Erin after the war.</li><li>Died a day after his father, William.</li></ul>
-  <p><strong>Still looking for:</strong> his widow’s pension file, which may settle where he was wounded.</p>
-  <p class="records">Records: His son’s 1913 biography and death certificate, a 1909 letter, gravestone</p>
+  <ul><li>Joined Company B, 14th Tennessee Infantry, in the Confederate army at Clarksville in 1861.</li><li><strong>Badly wounded at Malvern Hill in 1862</strong> and sent home. His widow swore to this on her pension application in 1909, and a man from his company wrote the same year that Etheldred had told him so. His son’s 1913 biography says Gettysburg, but his son was four when his father died.</li><li>Kept a store in Erin after the war.</li><li>Died a day after his father, William.</li></ul>
+  <p class="records">Records: Widow’s pension application of 1909, a 1909 letter from his company, his son’s 1913 biography and death certificate, gravestone</p>
 </dialog>
 <dialog id="marthat" aria-labelledby="marthat-name">
   <button class="close" type="button" aria-label="Close">×</button>
@@ -318,8 +322,16 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   <button class="close" type="button" aria-label="Close">×</button>
   <h2 id="williamb-name" tabindex="-1" autofocus>William Boone</h2>
   <dl><div><dt>Born</dt><dd>15 June 1809, North Carolina</dd></div><div><dt>Died</dt><dd>4 August 1873</dd></div></dl>
-  <ul><li>A farmer near Erin, Tennessee.</li><li>Son of the family’s first settler there, a North Carolina man remembered as “Uncle Dreddy” Boone.</li><li>Buried with Mary at Lockhart Cemetery, Erin.</li></ul>
-  <p class="records">Records: 1850 and 1860 censuses, gravestone, his grandson’s 1913 biography</p>
+  <ul><li>A farmer near Erin, Tennessee.</li><li>Born in North Carolina, and brought to Tennessee as a child by his father, Etheldred.</li><li>In 1850 he lived two doors from his father, and their land on Wells Creek ran together.</li><li>Married Mary Alsobrooks, and after her death Lytha McCowen.</li><li>Buried with Mary at Lockhart Cemetery, Erin.</li></ul>
+  <p class="records">Records: 1850 and 1860 censuses, his father’s 1845 deed, gravestone, his grandson’s 1913 biography</p>
+</dialog>
+<dialog id="dred" aria-labelledby="dred-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="dred-name" tabindex="-1" autofocus>Etheldred Boone</h2>
+  <dl><div><dt>Born</dt><dd>About 1776, North Carolina</dd></div><div><dt>Died</dt><dd>After 1850, Tennessee</dd></div></dl>
+  <ul><li>The first of this family in Tennessee. He settled on Wells Creek, near what is now Erin, and the family has been there ever since.</li><li>Known in the family as “Uncle Dreddy”. Records spell his name Etheldred, Ethildred and Ethedriel.</li><li>He married a Miss Holly, whose first name may have been Mary. They had eight children.</li><li>In 1845, at about 69, he signed over 38 acres on Wells Creek to Bird R. Boon — not for money, but “in consideration of my maintenance during life”. He was still living in 1850, aged 74.</li></ul>
+  <p><strong>Still looking for:</strong> his parents. No record naming them has been found, and the courthouse in the North Carolina county his family likely came from burned twice, in 1830 and 1862.</p>
+  <p class="records">Records: 1845 deed, 1850 census, a 1987 family newsletter, his great-grandson’s 1913 biography</p>
 </dialog>
 <dialog id="mary" aria-labelledby="mary-name">
   <button class="close" type="button" aria-label="Close">×</button>
