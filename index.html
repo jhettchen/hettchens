@@ -26,8 +26,8 @@ ul{list-style:none;margin:0;padding:0}
 button.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
 button.card:hover{border-color:var(--line)}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.living{background:transparent;border-style:dashed;border-color:var(--line)}
-.living b{color:var(--soft);font-weight:500}
+.descendants{background:transparent;border-style:dashed;border-color:var(--line)}
+.descendants b{color:var(--soft);font-weight:500}
 .parents{position:relative;padding-left:var(--gap)}
 .parents::before{content:"";position:absolute;left:0;top:50%;width:calc(var(--gap)/2);border-top:2px solid var(--line)}
 .parents>li{position:relative;padding:9px 0}
@@ -84,7 +84,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 <main>
   <div class="tree">
     <div class="node">
-      <div class="card living"><b>Children of Ed and Martha Sue</b><span>Living</span></div>
+      <div class="card descendants"><b>Children of Ed and Martha Sue</b><span>and their descendants</span></div>
       <ul class="parents g1" aria-label="Their parents">
         <li><div class="node"><button class="card" type="button" data-person="ed" aria-haspopup="dialog"><b>Henry Edwin “Ed” Hettchen</b><span>1927–2010</span></button>
           <ul class="parents g2" aria-label="Ed’s parents">
@@ -123,7 +123,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   </div>
 </main>
 <footer>
-  <p>Every connection shown here is supported by at least one record. Living relatives aren’t named, for their privacy.</p>
+  <p>Every connection shown here is supported by at least one record. Ed and Martha Sue’s children and later generations aren’t named, for privacy.</p>
 </footer>
 <dialog id="ed" aria-labelledby="ed-name">
   <button class="close" type="button" aria-label="Close">×</button>
