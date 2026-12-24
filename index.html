@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hettchen Family Tree</title>
+<meta name="description" content="Four generations of the Hettchen family.">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef1f0; --card:#fff; --ink:#17302b; --soft:#556a65; --line:#7d948e; --edge:#c9d3d0; --accent:#a8432a; --gap:clamp(30px,4vw,56px);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10201c; --card:#19302a; --ink:#e8f0ed; --soft:#a3b8b2; --line:#6f8a83; --edge:#2d4840; --accent:#ee9274}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header,footer{padding:0 clamp(20px,5vw,64px)}
+header{padding-top:clamp(32px,6vh,64px)}
+h1{margin:0;font:600 clamp(2rem,4.5vw,3.25rem)/1.08 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+header p{margin:12px 0 0;max-width:80ch;color:var(--soft)}
+main{flex:1;display:flex;overflow-x:auto;padding:clamp(28px,5vh,56px) clamp(20px,5vw,64px)}
+.tree{margin:auto}
+ul{list-style:none;margin:0;padding:0}
+.node{display:flex;align-items:center}
+.card{width:clamp(144px,17vw,212px);flex:none;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:12px 14px}
+.card b{display:block;font-weight:600;line-height:1.25}
+.card span{display:block;color:var(--soft);font-size:.875rem;margin-top:3px;font-variant-numeric:tabular-nums}
+.living{background:transparent;border-style:dashed;border-color:var(--line)}
+.living b{color:var(--soft);font-weight:500}
+.parents{position:relative;padding-left:var(--gap)}
+.parents::before{content:"";position:absolute;left:0;top:50%;width:calc(var(--gap)/2);border-top:2px solid var(--line)}
+.parents>li{position:relative;padding:9px 0}
+.parents>li::before{content:"";position:absolute;left:calc(var(--gap)/-2);width:calc(var(--gap)/2);border:0 solid var(--line);border-left-width:2px}
+.parents>li:first-child::before{top:50%;bottom:0;border-top-width:2px;border-top-left-radius:8px}
+.parents>li:last-child::before{top:0;bottom:50%;border-bottom-width:2px;border-bottom-left-radius:8px}
+.parents>li.family::before{border-style:dotted;border-color:var(--accent)}
+footer{padding-bottom:32px;color:var(--soft);font-size:.875rem}
+.key{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:10px}
+.key span::before{content:"";display:inline-block;width:28px;margin-right:10px;vertical-align:middle;border-top:2px solid var(--line)}
+.key .k-family::before{border-top:2px dotted var(--accent)}
+footer p{margin:0;max-width:70ch}
+@media (max-width:760px){
+  :root{--gap:22px}
+  main{overflow:visible;padding-top:28px}
+  .tree{margin:0;width:100%}
+  .node{display:block}
+  .card{width:auto}
+  .parents{padding-left:var(--gap)}
+  .parents::before{display:none}
+  .parents>li{padding:10px 0 0}
+  .parents>li::before,.parents>li:first-child::before,.parents>li:last-child::before{left:calc(var(--gap)/-2);width:calc(var(--gap)/2);top:0;bottom:auto;height:36px;border-width:0 0 2px 2px;border-radius:0 0 0 8px}
+  .parents>li:first-child::after{content:"";position:absolute;left:calc(var(--gap)/-2);top:36px;bottom:0;border-left:2px solid var(--line)}
+  .parents>li.family:has(+li.family)::after{border-left:2px dotted var(--accent)}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hettchen Family Tree</h1>
+  <p>Four generations, from today back to great-grandparents born between 1888 and 1900.</p>
+</header>
+<main>
+  <div class="tree">
+    <div class="node">
+      <div class="card living"><b>Living</b><span>Today’s generation</span></div>
+      <ul class="parents" aria-label="Parents">
+        <li class="family"><div class="node">
+          <div class="card living"><b>Living</b><span>Father</span></div>
+          <ul class="parents" aria-label="His parents">
+            <li class="family"><div class="node">
+              <div class="card"><b>Henry Edwin “Ed” Hettchen</b><span>1927–2010</span></div>
+              <ul class="parents" aria-label="Ed’s parents">
+                <li><div class="node"><div class="card"><b>Henry Hettchen</b><span>1888–1980</span></div></div></li>
+                <li><div class="node"><div class="card"><b>Edna M. Hettchen</b><span>1896–1992 · maiden name not yet proven</span></div></div></li>
+              </ul>
+            </div></li>
+            <li><div class="node">
+              <div class="card"><b>Martha Sue Montgomery</b><span>1931–1984</span></div>
+              <ul class="parents" aria-label="Martha Sue’s parents">
+                <li><div class="node"><div class="card"><b>Marion Blaine Montgomery</b><span>1898–1964</span></div></div></li>
+                <li><div class="node"><div class="card"><b>Lura Agnes Boone</b><span>Born 1900</span></div></div></li>
+              </ul>
+            </div></li>
+          </ul>
+        </div></li>
+        <li class="family"><div class="node">
+          <div class="card living"><b>Living</b><span>Mother</span></div>
+        </div></li>
+      </ul>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="key"><span>Supported by records</span><span class="k-family">Known from family</span></div>
+  <p>Names and dates of living relatives are left out for their privacy.</p>
+</footer>
+</body>
+</html>
