@@ -26,6 +26,24 @@ ul{list-style:none;margin:0;padding:0}
 button.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
 button.card:hover{border-color:var(--line)}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[data-line="hettchen"]{--l:#40629e}
+[data-line="becker"]{--l:#1f7a68}
+[data-line="montgomery"]{--l:#b2512e}
+[data-line="holloway"]{--l:#8f7016}
+[data-line="boone"]{--l:#7340a0}
+[data-line="alsobrook"]{--l:#5e7629}
+[data-line="uffelman"]{--l:#8a5a2b}
+body.lines .card[data-line]{border-color:var(--l);background:color-mix(in srgb,var(--l) 7%,var(--card))}
+body.lines button.card[data-line]:hover{border-color:var(--l);background:color-mix(in srgb,var(--l) 14%,var(--card))}
+.legend{display:none;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:0;font-size:.8125rem;color:var(--soft)}
+body.lines .legend{display:flex}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend li::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--l);flex:none}
+.toggle{margin:16px 0 0}
+.toggle button{font:inherit;font-size:.8125rem;color:var(--soft);background:transparent;border:1px solid var(--edge);border-radius:999px;padding:6px 14px;cursor:pointer}
+.toggle button:hover{border-color:var(--line);color:var(--ink)}
+.toggle button[aria-pressed="true"]{background:var(--card);border-color:var(--line);color:var(--ink)}
+.toggle button::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:2px;background:linear-gradient(135deg,#40629e 0 25%,#1f7a68 25% 50%,#b2512e 50% 75%,#8e4276 75%);vertical-align:-1px}
 .descendants{background:transparent;border-style:dashed;border-color:var(--line)}
 .card.research{border-style:dashed;border-color:var(--line)}
 .card em{display:block;margin-top:6px;font:500 .6875rem/1 ui-sans-serif,system-ui,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
@@ -98,7 +116,8 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 .stack>.card:first-child::after{top:50%;height:calc(50% + var(--sgap)/2);border-top-width:2px;border-top-right-radius:8px}
 .stack>.card:last-child::after{top:calc(var(--sgap)/-2);bottom:50%;border-bottom-width:2px;border-bottom-right-radius:8px}
 .parents>li.pair::before{top:75%;border-top-left-radius:0}
-li.pair>.node>.parents::before{content:none}
+li.pair>.node>.parents{padding-left:calc(var(--gap)*2)}
+li.pair>.node>.parents::before{left:calc(var(--gap)/2);width:var(--gap)}
 }
 </style>
 </head>
@@ -107,67 +126,69 @@ li.pair>.node>.parents::before{content:none}
   <h1>Hettchen Family Tree</h1>
   <p>The ancestors of Ed and Martha Sue Hettchen, back to the 1690s. Choose a name to learn more.</p>
   <p>Cards with a solid border rest on a record. Cards with a dashed border come from the family tree <strong>Ed Hettchen</strong> built over many years — they stand as the family’s account until a record confirms or corrects them.</p>
+  <p class="toggle"><button id="linetoggle" type="button" aria-pressed="true">Colour by family line</button></p>
+  <ul class="legend" aria-label="Family lines"><li data-line="hettchen">Hettchen</li><li data-line="becker">Becker</li><li data-line="montgomery">Montgomery</li><li data-line="holloway">Holloway</li><li data-line="boone">Boone</li><li data-line="alsobrook">Alsobrook</li><li data-line="uffelman">Uffelman</li></ul>
 </header>
 <main>
   <div class="tree">
     <div class="node">
       <div class="card descendants"><b>Children of Ed and Martha Sue</b><span>and their descendants</span></div>
       <ul class="parents g1" aria-label="Their parents">
-        <li><div class="node"><button class="card" type="button" data-person="ed" aria-haspopup="dialog"><b>Henry Edwin “Ed” Hettchen</b><span>1927–2010</span></button>
+        <li><div class="node"><button class="card" type="button" data-person="ed" data-line="hettchen" aria-haspopup="dialog"><b>Henry Edwin “Ed” Hettchen</b><span>1927–2010</span></button>
           <ul class="parents g2" aria-label="Ed’s parents">
-            <li><div class="node"><button class="card" type="button" data-person="henry" aria-haspopup="dialog"><b>Henry Hettchen</b><span>1888–1980</span></button>
+            <li><div class="node"><button class="card" type="button" data-person="henry" data-line="hettchen" aria-haspopup="dialog"><b>Henry Hettchen</b><span>1888–1980</span></button>
               <ul class="parents g3" aria-label="Henry’s parents">
-                <li><div class="node"><button class="card" type="button" data-person="franz" aria-haspopup="dialog"><b>Franz (Frank) Hettchen</b><span>1850–1900</span></button>
+                <li><div class="node"><button class="card" type="button" data-person="franz" data-line="hettchen" aria-haspopup="dialog"><b>Franz (Frank) Hettchen</b><span>1850–1900</span></button>
                   <ul class="parents g4" aria-label="Franz’s parents">
-                    <li><div class="node"><button class="card" type="button" data-person="johannes" aria-haspopup="dialog"><b>Johannes Hettchen</b><span>Born 1816</span></button>
+                    <li><div class="node"><button class="card" type="button" data-person="johannes" data-line="hettchen" aria-haspopup="dialog"><b>Johannes Hettchen</b><span>Born 1816</span></button>
                       <ul class="parents g5" aria-label="Johannes’s parents">
-                        <li><div class="node"><button class="card" type="button" data-person="andreas" aria-haspopup="dialog"><b>Andreas Hettchen</b><span>Born about 1783</span></button></div></li>
-                        <li><div class="node"><button class="card" type="button" data-person="elisabeth" aria-haspopup="dialog" style="--c:2;--s:1"><b>Elisabeth Klee</b><span>Born about 1780</span></button></div></li>
+                        <li><div class="node"><button class="card" type="button" data-person="andreas" data-line="hettchen" aria-haspopup="dialog"><b>Andreas Hettchen</b><span>Born about 1783</span></button></div></li>
+                        <li><div class="node"><button class="card" type="button" data-person="elisabeth" data-line="hettchen" aria-haspopup="dialog" style="--c:2;--s:1"><b>Elisabeth Klee</b><span>Born about 1780</span></button></div></li>
                       </ul>
                     </div></li>
-                    <li><div class="node"><button class="card" type="button" data-person="amalia" aria-haspopup="dialog" style="--c:3;--s:2"><b>Amalia Pilger</b><span>1814–1853</span></button></div></li>
+                    <li><div class="node"><button class="card" type="button" data-person="amalia" data-line="hettchen" aria-haspopup="dialog" style="--c:3;--s:2"><b>Amalia Pilger</b><span>1814–1853</span></button></div></li>
                   </ul>
                 </div></li>
-                <li><div class="node"><button class="card" type="button" data-person="katherine" aria-haspopup="dialog" style="--c:4;--s:3"><b>Katherine Heiser</b><span>Born 1853</span></button></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="katherine" data-line="hettchen" aria-haspopup="dialog" style="--c:4;--s:3"><b>Katherine Heiser</b><span>Born 1853</span></button></div></li>
               </ul>
             </div></li>
-            <li><div class="node"><button class="card" type="button" data-person="edna" aria-haspopup="dialog" style="--c:5;--s:4"><b>Edna May Becker</b><span>1896–1992</span></button>
+            <li><div class="node"><button class="card" type="button" data-person="edna" data-line="becker" aria-haspopup="dialog" style="--c:5;--s:4"><b>Edna May Becker</b><span>1896–1992</span></button>
               <ul class="parents g3" aria-label="Edna’s parents">
-                <li><div class="node"><button class="card" type="button" data-person="hilberth" aria-haspopup="dialog" style="--c:5"><b>Hilberth Henry Becker</b><span>Dates unknown</span></button><ul class="parents g4" aria-label="Hilberth’s parents"><li><div class="node"><button class="card research" type="button" data-person="jgbecker" aria-haspopup="dialog" style="--c:5"><b>Johann George Becker</b><span>1841–1921</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="emmakort" aria-haspopup="dialog" style="--c:6;--s:1"><b>Emma Kort</b><span>1851–1912</span><em>Ed’s research</em></button></div></li></ul></div></li>
-                <li><div class="node"><button class="card" type="button" data-person="gertrude" aria-haspopup="dialog" style="--c:7;--s:2"><b>Elizabeth Gertrude Bauer</b><span>Dates unknown</span></button></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="hilberth" data-line="becker" aria-haspopup="dialog" style="--c:5"><b>Hilberth Henry Becker</b><span>Dates unknown</span></button><ul class="parents g4" aria-label="Hilberth’s parents"><li><div class="node"><button class="card research" type="button" data-person="jgbecker" data-line="becker" aria-haspopup="dialog" style="--c:5"><b>Johann George Becker</b><span>1841–1921</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="emmakort" data-line="becker" aria-haspopup="dialog" style="--c:6;--s:1"><b>Emma Kort</b><span>1851–1912</span><em>Ed’s research</em></button></div></li></ul></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="gertrude" data-line="becker" aria-haspopup="dialog" style="--c:7;--s:2"><b>Elizabeth Gertrude Bauer</b><span>Dates unknown</span></button></div></li>
               </ul>
             </div></li>
           </ul>
         </div></li>
-        <li><div class="node"><button class="card" type="button" data-person="martha" aria-haspopup="dialog" style="--c:8;--s:7"><b>Martha Sue Montgomery</b><span>1931–1984</span></button>
+        <li><div class="node"><button class="card" type="button" data-person="martha" data-line="montgomery" aria-haspopup="dialog" style="--c:8;--s:7"><b>Martha Sue Montgomery</b><span>1931–1984</span></button>
           <ul class="parents g2" aria-label="Martha Sue’s parents">
-            <li><div class="node"><button class="card" type="button" data-person="marion" aria-haspopup="dialog" style="--c:8"><b>Marion Blaine Montgomery</b><span>1898–1964</span></button>
+            <li><div class="node"><button class="card" type="button" data-person="marion" data-line="montgomery" aria-haspopup="dialog" style="--c:8"><b>Marion Blaine Montgomery</b><span>1898–1964</span></button>
               <ul class="parents g3" aria-label="Marion’s parents">
-                <li><div class="node"><button class="card" type="button" data-person="drm" aria-haspopup="dialog" style="--c:8"><b>Dr. William R. Montgomery</b><span>1832–1914</span></button><ul class="parents g4" aria-label="Williamson’s parents"><li><div class="node"><button class="card research" type="button" data-person="jgmont" aria-haspopup="dialog" style="--c:8"><b>James G Montgomery</b><span>1780–1843</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="margarets" aria-haspopup="dialog" style="--c:9;--s:1"><b>Margaret M Stephenson</b><span>1788 – after 1860</span><em>Ed’s research</em></button></div></li></ul></div></li>
-                <li><div class="node"><button class="card" type="button" data-person="ellen" aria-haspopup="dialog" style="--c:10;--s:2"><b>Ellen Virginia Holloway</b><span>1863–1938</span></button><ul class="parents g4" aria-label="Ellen’s parents"><li><div class="node"><button class="card research" type="button" data-person="jsholloway" aria-haspopup="dialog" style="--c:10"><b>James S Holloway</b><span>1814–1883</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="mprice" aria-haspopup="dialog" style="--c:11;--s:1"><b>M. Price</b><span>1824–1900</span><em>Ed’s research</em></button></div></li></ul></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="drm" data-line="montgomery" aria-haspopup="dialog" style="--c:8"><b>Dr. William R. Montgomery</b><span>1832–1914</span></button><ul class="parents g4" aria-label="Williamson’s parents"><li><div class="node"><button class="card research" type="button" data-person="jgmont" data-line="montgomery" aria-haspopup="dialog" style="--c:8"><b>James G Montgomery</b><span>1780–1843</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="margarets" data-line="montgomery" aria-haspopup="dialog" style="--c:9;--s:1"><b>Margaret M Stephenson</b><span>1788 – after 1860</span><em>Ed’s research</em></button></div></li></ul></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="ellen" data-line="holloway" aria-haspopup="dialog" style="--c:10;--s:2"><b>Ellen Virginia Holloway</b><span>1863–1938</span></button><ul class="parents g4" aria-label="Ellen’s parents"><li><div class="node"><button class="card research" type="button" data-person="jsholloway" data-line="holloway" aria-haspopup="dialog" style="--c:10"><b>James S Holloway</b><span>1814–1883</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="mprice" data-line="holloway" aria-haspopup="dialog" style="--c:11;--s:1"><b>M. Price</b><span>1824–1900</span><em>Ed’s research</em></button></div></li></ul></div></li>
               </ul>
             </div></li>
-            <li><div class="node"><button class="card" type="button" data-person="lura" aria-haspopup="dialog" style="--c:12;--s:4"><b>Lura Agnes Boone</b><span>1900–1999</span></button>
+            <li><div class="node"><button class="card" type="button" data-person="lura" data-line="boone" aria-haspopup="dialog" style="--c:12;--s:4"><b>Lura Agnes Boone</b><span>1900–1999</span></button>
               <ul class="parents g3" aria-label="Lura’s parents">
-                <li><div class="node"><button class="card" type="button" data-person="wrboone" aria-haspopup="dialog" style="--c:12"><b>William Robert Boone</b><span>1869–1921</span></button>
+                <li><div class="node"><button class="card" type="button" data-person="wrboone" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>William Robert Boone</b><span>1869–1921</span></button>
                   <ul class="parents g4" aria-label="William Robert’s parents">
-                    <li><div class="node"><button class="card" type="button" data-person="etheldred" aria-haspopup="dialog" style="--c:12"><b>Etheldred D. Boone</b><span>1839–1873</span></button>
+                    <li><div class="node"><button class="card" type="button" data-person="etheldred" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Etheldred D. Boone</b><span>1839–1873</span></button>
                       <ul class="parents g5" aria-label="Etheldred’s parents">
-                        <li><div class="node"><button class="card" type="button" data-person="williamb" aria-haspopup="dialog" style="--c:12"><b>William Boone</b><span>1809–1873</span></button>
+                        <li><div class="node"><button class="card" type="button" data-person="williamb" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>William Boone</b><span>1809–1873</span></button>
                           <ul class="parents g6" aria-label="William’s parents">
-                            <li><div class="node"><button class="card" type="button" data-person="dred" aria-haspopup="dialog" style="--c:12"><b>Jonathan Etheldred Boone</b><span>About 1776 – after 1850</span></button><ul class="parents g7" aria-label="Jonathan Etheldred’s parents"><li><div class="node"><button class="card research" type="button" data-person="jonathanb" aria-haspopup="dialog" style="--c:12"><b>Jonathan Boone</b><span>1750–1826</span><em>Ed’s research</em></button><ul class="parents g8" aria-label="Jonathan’s parents"><li class="pair"><div class="node"><div class="stack"><button class="card research brother" type="button" data-person="danielb" aria-haspopup="dialog" style="--c:14;--sb:2"><b>Daniel Boone</b><span>1734–1820</span><em>Israel’s brother</em></button><button class="card research" type="button" data-person="israelb" aria-haspopup="dialog" style="--c:12"><b>Israel Boone</b><span>1726–1756</span><em>Ed’s research</em></button></div><ul class="parents g9" aria-label="Israel’s father"><li><div class="node"><button class="card research" type="button" data-person="squireb" aria-haspopup="dialog" style="--c:12"><b>Squire Boone</b><span>1696–1765</span><em>Ed’s research</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="marthamaug" aria-haspopup="dialog" style="--c:13;--s:1"><b>Martha Maugridge</b><span>1726–1755</span><em>Ed’s research</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="annastarnes" aria-haspopup="dialog" style="--c:14;--s:2"><b>Anna Starnes</b><span>1760–1819</span><em>Ed’s research</em></button></div></li></ul></div></li>
+                            <li><div class="node"><button class="card" type="button" data-person="dred" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Jonathan Etheldred Boone</b><span>About 1776 – after 1850</span></button><ul class="parents g7" aria-label="Jonathan Etheldred’s parents"><li><div class="node"><button class="card research" type="button" data-person="jonathanb" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Jonathan Boone</b><span>1750–1826</span><em>Ed’s research</em></button><ul class="parents g8" aria-label="Jonathan’s parents"><li class="pair"><div class="node"><div class="stack"><button class="card research brother" type="button" data-person="danielb" data-line="boone" aria-haspopup="dialog" style="--c:14;--sb:2"><b>Daniel Boone</b><span>1734–1820</span><em>Israel’s brother</em></button><button class="card research" type="button" data-person="israelb" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Israel Boone</b><span>1726–1756</span><em>Ed’s research</em></button></div><ul class="parents g9" aria-label="Their parents"><li><div class="node"><button class="card research" type="button" data-person="squireb" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Squire Boone</b><span>1696–1765</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="sarahm" data-line="boone" aria-haspopup="dialog" style="--c:13;--s:1"><b>Sarah Morgan</b><span>1700–1777</span><em>Boone genealogy</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="marthamaug" data-line="boone" aria-haspopup="dialog" style="--c:13;--s:1"><b>Martha Maugridge</b><span>1726–1755</span><em>Ed’s research</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="annastarnes" data-line="boone" aria-haspopup="dialog" style="--c:14;--s:2"><b>Anna Starnes</b><span>1760–1819</span><em>Ed’s research</em></button></div></li></ul></div></li>
                           </ul>
                         </div></li>
-                        <li><div class="node"><button class="card" type="button" data-person="mary" aria-haspopup="dialog" style="--c:15;--s:3"><b>Mary Alsobrooks</b><span>1808–1858</span></button><ul class="parents g6" aria-label="Mary’s father"><li><div class="node"><button class="card research" type="button" data-person="isham" aria-haspopup="dialog" style="--c:15"><b>Isham Alsobrook</b><span>About 1774 – 1841</span><em>Ed’s research</em></button></div></li></ul></div></li>
+                        <li><div class="node"><button class="card" type="button" data-person="mary" data-line="alsobrook" aria-haspopup="dialog" style="--c:15;--s:3"><b>Mary Alsobrooks</b><span>1808–1858</span></button><ul class="parents g6" aria-label="Mary’s father"><li><div class="node"><button class="card research" type="button" data-person="isham" data-line="alsobrook" aria-haspopup="dialog" style="--c:15"><b>Isham Alsobrook</b><span>About 1774 – 1841</span><em>Ed’s research</em></button></div></li></ul></div></li>
                       </ul>
                     </div></li>
-                    <li><div class="node"><button class="card" type="button" data-person="marthat" aria-haspopup="dialog" style="--c:16;--s:4"><b>Martha Matilda Turner</b><span>1850–1928</span></button></div></li>
+                    <li><div class="node"><button class="card" type="button" data-person="marthat" data-line="boone" aria-haspopup="dialog" style="--c:16;--s:4"><b>Martha Matilda Turner</b><span>1850–1928</span></button></div></li>
                   </ul>
                 </div></li>
-                <li><div class="node"><button class="card" type="button" data-person="lois" aria-haspopup="dialog" style="--c:17;--s:5"><b>Lois Uffelman</b><span>1880–1911</span></button>
+                <li><div class="node"><button class="card" type="button" data-person="lois" data-line="uffelman" aria-haspopup="dialog" style="--c:17;--s:5"><b>Lois Uffelman</b><span>1880–1911</span></button>
                   <ul class="parents g4" aria-label="Lois’s parents">
-                    <li><div class="node"><button class="card" type="button" data-person="uffelman" aria-haspopup="dialog" style="--c:17"><b>John H. Uffelman</b><span>1850–1921</span></button></div></li>
-                    <li><div class="node"><button class="card" type="button" data-person="theodosia" aria-haspopup="dialog" style="--c:18;--s:1"><b>Theodosia Sizemore</b><span>1858–1941</span></button></div></li>
+                    <li><div class="node"><button class="card" type="button" data-person="uffelman" data-line="uffelman" aria-haspopup="dialog" style="--c:17"><b>John H. Uffelman</b><span>1850–1921</span></button></div></li>
+                    <li><div class="node"><button class="card" type="button" data-person="theodosia" data-line="uffelman" aria-haspopup="dialog" style="--c:18;--s:1"><b>Theodosia Sizemore</b><span>1858–1941</span></button></div></li>
                   </ul>
                 </div></li>
               </ul>
@@ -461,6 +482,14 @@ li.pair>.node>.parents::before{content:none}
   <p><strong>Still looking for:</strong> a Pennsylvania marriage or church record naming her husband.</p>
   <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
 </dialog>
+<dialog id="sarahm" aria-labelledby="sarahm-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="sarahm-name" tabindex="-1" autofocus>Sarah Morgan</h2>
+  <dl><div><dt>Born</dt><dd>1700, Gwynedd, Pennsylvania</dd></div><div><dt>Died</dt><dd>1777, Rowan County, North Carolina</dd></div></dl>
+  <ul><li>Squire Boone’s wife, and mother to both Israel and Daniel Boone — eleven children in all. She married Squire at Gwynedd in 1720, and the family moved south to the Yadkin valley about 1750.</li><li><strong>She is not from Ed’s research.</strong> Ed’s tree leaves Squire’s marriage blank and names no wife at all. Sarah comes from published Boone genealogy, which has been worked over thoroughly for this family.</li><li>That does not make her place here any firmer than the rest of this corner. She stands or falls with the same join at Jonathan Boone.</li></ul>
+  <p><strong>Still looking for:</strong> nothing about Sarah Morgan herself. As with the rest of this branch, the record that matters is four generations below her, in Burke County, North Carolina.</p>
+  <p class="records">Published Boone genealogy — not Ed Hettchen’s tree, which names no wife for Squire.</p>
+</dialog>
 <dialog id="squireb" aria-labelledby="squireb-name">
   <button class="close" type="button" aria-label="Close">×</button>
   <h2 id="squireb-name" tabindex="-1" autofocus>Squire Boone</h2>
@@ -470,6 +499,17 @@ li.pair>.node>.parents::before{content:none}
   <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
 </dialog>
 <script>
+(function(){
+  var t=document.getElementById("linetoggle");
+  function set(on){
+    document.body.classList.toggle("lines",on);
+    t.setAttribute("aria-pressed",on?"true":"false");
+    try{localStorage.setItem("hettchen-lines",on?"1":"0")}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem("hettchen-lines")}catch(e){}
+  set(saved!=="0");
+  t.addEventListener("click",function(){set(!document.body.classList.contains("lines"))});
+})();
 document.querySelectorAll('[data-person]').forEach(function(card){
   card.addEventListener('click',function(){document.getElementById(card.dataset.person).showModal()});
 });
