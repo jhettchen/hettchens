@@ -8,7 +8,7 @@
 <style>
 :root{
   color-scheme:light;
-  --bg:#f7f4ee; --card:#fffdf9; --ink:#2b2a28; --soft:#66625b; --line:#9a9387; --edge:#e2dcd0; --accent:#3f62a8; --gap:clamp(24px,3vw,56px);
+  --bg:#f7f4ee; --card:#fffdf9; --ink:#2b2a28; --soft:#66625b; --line:#9a9387; --edge:#e2dcd0; --accent:#3f62a8; --gap:clamp(24px,3vw,56px); --sgap:18px;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
@@ -30,11 +30,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .card.research{border-style:dashed;border-color:var(--line)}
 .card em{display:block;margin-top:6px;font:500 .6875rem/1 ui-sans-serif,system-ui,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .descendants b{color:var(--soft);font-weight:500}
+.stack{display:grid;grid-template-rows:1fr 1fr;gap:var(--sgap);flex:none;position:relative}
+.stack>.card{position:relative}
+.stack>.card::after{content:"";position:absolute;left:100%;top:50%;width:calc(var(--gap)/2);border-top:2px solid var(--line)}
+.stack::after{content:"";position:absolute;left:calc(100% + var(--gap)/2 - 1px);top:calc((100% - var(--sgap))/4);bottom:calc((100% - var(--sgap))/4);border-left:2px solid var(--line)}
 .parents{position:relative;padding-left:var(--gap)}
 .parents::before{content:"";position:absolute;left:0;top:50%;width:calc(var(--gap)/2);border-top:2px solid var(--line)}
 .parents>li{position:relative;padding:9px 0}
 .parents>li::before{content:"";position:absolute;left:calc(var(--gap)/-2);width:calc(var(--gap)/2);border:0 solid var(--line);border-left-width:2px}
 .parents>li:first-child::before{top:50%;bottom:0;border-top-width:2px;border-top-left-radius:8px}
+.parents>li.pair{padding:0;margin:9px 0}
+.parents>li.pair::before{top:calc(75% + var(--sgap)/4);bottom:-9px}
 .parents>li:last-child::before{top:0;bottom:50%;border-bottom-width:2px;border-bottom-left-radius:8px}
 .parents>li:only-child::before{top:50%;bottom:auto;height:0;border-width:0;border-top-width:2px;border-radius:0}
 footer{padding-bottom:32px;color:var(--soft);font-size:.875rem}
@@ -77,11 +83,19 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   .g7>li>.node>.card{grid-row:8}
   .g8>li>.node>.card{grid-row:9}
   .g9>li>.node>.card{grid-row:10}
+  .stack{display:contents}
+  .stack::after,.stack>.card::after{content:none}
+  .g8>li>.node>.stack>.card{grid-row:9}
   /* child down to the bar, father straight below, mother along the bar */
   .card:not(:last-child)::after{content:"";position:absolute;left:calc(50% - 1px);top:100%;height:calc(var(--drop) + 1px);border-left:2px solid var(--line)}
   .parents>li>.node>.card::before{content:"";box-sizing:border-box;position:absolute;bottom:100%;right:calc(50% - 1px);width:calc((var(--col) + var(--gap))*var(--s,0) + 2px);height:calc(var(--drop) + 1px);border:0 solid var(--line);border-right-width:2px}
   .parents>li:last-child>.node>.card::before{border-top-width:2px;border-top-right-radius:8px}
   .parents>li:only-child>.node>.card::before{border-top-width:0;border-top-right-radius:0}
+  /* the ancestor keeps his own line up to his son, and down to his father */
+  .parents>li>.node>.stack>.card:last-child::before{content:"";box-sizing:border-box;position:absolute;bottom:100%;right:calc(50% - 1px);width:calc((var(--col) + var(--gap))*var(--s,0) + 2px);height:calc(var(--drop) + 1px);border:0 solid var(--line);border-right-width:2px}
+  .stack>.card:last-child::after{content:"";position:absolute;left:calc(50% - 1px);top:100%;height:calc(var(--drop) + 1px);border-left:2px solid var(--line)}
+  /* his brother drops down and runs back along to the same father */
+  .card.brother::before{content:"";box-sizing:border-box;position:absolute;top:100%;right:calc(50% - 1px);width:calc((var(--col) + var(--gap))*var(--sb,0) + 2px);height:calc(var(--drop) + 1px);border:0 solid var(--line);border-right-width:2px;border-bottom-width:2px;border-bottom-right-radius:8px}
 }
 </style>
 </head>
@@ -89,7 +103,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 <header>
   <h1>Hettchen Family Tree</h1>
   <p>The ancestors of Ed and Martha Sue Hettchen, back to the 1690s. Choose a name to learn more.</p>
-  <p>Cards with a solid border rest on a record. Cards with a dashed border, marked <strong>Ed’s research</strong>, come from the family tree Ed built over many years — they stand as the family’s account until a record confirms or corrects them.</p>
+  <p>Cards with a solid border rest on a record. Cards with a dashed border come from the family tree <strong>Ed Hettchen</strong> built over many years — they stand as the family’s account until a record confirms or corrects them. Everyone shown is a direct ancestor except Daniel Boone, marked as a brother.</p>
 </header>
 <main>
   <div class="tree">
@@ -138,7 +152,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
                       <ul class="parents g5" aria-label="Etheldred’s parents">
                         <li><div class="node"><button class="card" type="button" data-person="williamb" aria-haspopup="dialog" style="--c:12"><b>William Boone</b><span>1809–1873</span></button>
                           <ul class="parents g6" aria-label="William’s parents">
-                            <li><div class="node"><button class="card" type="button" data-person="dred" aria-haspopup="dialog" style="--c:12"><b>Jonathan Etheldred Boone</b><span>About 1776 – after 1850</span></button><ul class="parents g7" aria-label="Jonathan Etheldred’s parents"><li><div class="node"><button class="card research" type="button" data-person="jonathanb" aria-haspopup="dialog" style="--c:12"><b>Jonathan Boone</b><span>1750–1826</span><em>Ed’s research</em></button><ul class="parents g8" aria-label="Jonathan’s parents"><li><div class="node"><button class="card research" type="button" data-person="israelb" aria-haspopup="dialog" style="--c:12"><b>Israel Boone</b><span>1726–1756</span><em>Ed’s research</em></button><ul class="parents g9" aria-label="Israel’s father"><li><div class="node"><button class="card research" type="button" data-person="squireb" aria-haspopup="dialog" style="--c:12"><b>Squire Boone</b><span>1696–1765</span><em>Ed’s research</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="marthamaug" aria-haspopup="dialog" style="--c:13;--s:1"><b>Martha Maugridge</b><span>1726–1755</span><em>Ed’s research</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="annastarnes" aria-haspopup="dialog" style="--c:14;--s:2"><b>Anna Starnes</b><span>1760–1819</span><em>Ed’s research</em></button></div></li></ul></div></li>
+                            <li><div class="node"><button class="card" type="button" data-person="dred" aria-haspopup="dialog" style="--c:12"><b>Jonathan Etheldred Boone</b><span>About 1776 – after 1850</span></button><ul class="parents g7" aria-label="Jonathan Etheldred’s parents"><li><div class="node"><button class="card research" type="button" data-person="jonathanb" aria-haspopup="dialog" style="--c:12"><b>Jonathan Boone</b><span>1750–1826</span><em>Ed’s research</em></button><ul class="parents g8" aria-label="Jonathan’s parents"><li class="pair"><div class="node"><div class="stack"><button class="card research brother" type="button" data-person="danielb" aria-haspopup="dialog" style="--c:14;--sb:2"><b>Daniel Boone</b><span>1734–1820</span><em>Israel’s brother</em></button><button class="card research" type="button" data-person="israelb" aria-haspopup="dialog" style="--c:12"><b>Israel Boone</b><span>1726–1756</span><em>Ed’s research</em></button></div><ul class="parents g9" aria-label="Israel’s father"><li><div class="node"><button class="card research" type="button" data-person="squireb" aria-haspopup="dialog" style="--c:12"><b>Squire Boone</b><span>1696–1765</span><em>Ed’s research</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="marthamaug" aria-haspopup="dialog" style="--c:13;--s:1"><b>Martha Maugridge</b><span>1726–1755</span><em>Ed’s research</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="annastarnes" aria-haspopup="dialog" style="--c:14;--s:2"><b>Anna Starnes</b><span>1760–1819</span><em>Ed’s research</em></button></div></li></ul></div></li>
                           </ul>
                         </div></li>
                         <li><div class="node"><button class="card" type="button" data-person="mary" aria-haspopup="dialog" style="--c:15;--s:3"><b>Mary Alsobrooks</b><span>1808–1858</span></button><ul class="parents g6" aria-label="Mary’s father"><li><div class="node"><button class="card research" type="button" data-person="isham" aria-haspopup="dialog" style="--c:15"><b>Isham Alsobrook</b><span>About 1774 – 1841</span><em>Ed’s research</em></button></div></li></ul></div></li>
@@ -337,9 +351,9 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   <button class="close" type="button" aria-label="Close">×</button>
   <h2 id="dred-name" tabindex="-1" autofocus>Jonathan Etheldred Boone</h2>
   <dl><div><dt>Born</dt><dd>About 1776, North Carolina</dd></div><div><dt>Died</dt><dd>After 1850, Tennessee</dd></div></dl>
-  <ul><li>The first of this family in Tennessee. He settled on Wells Creek, near what is now Erin, and the family has been there ever since.</li><li>Known in the family as “Uncle Dreddy”. Records spell his name Etheldred, Ethildred and Ethedriel.</li><li>He married a Miss Holly, whose first name may have been Mary. They had eight children.</li><li>In 1845, at about 69, he signed over 38 acres on Wells Creek to Bird R. Boon — not for money, but “in consideration of my maintenance during life”. He was still living in 1850, aged 74.</li></ul>
+  <ul><li>The first of this family in Tennessee. He settled on Wells Creek, near what is now Erin, and the family has been there ever since.</li><li><strong>“Jonathan” is the family’s name for him, not the records’.</strong> Every document that survives calls him Etheldred alone — the 1845 deed he signed with his own hand, the 1850 census, his great-grandson’s 1913 biography. The spelling wanders (Etheldred, Ethildred, Ethedriel, Boon as often as Boone), but the first name never appears. “Jonathan” comes from two places only, both family rather than record: Ed Hettchen’s tree, and a 1987 family newsletter.</li><li>That matters more than a name usually would. His “Jonathan” is part of what matches him to Jonathan Boone of Rowan County in the first place — so the name and the descent lean on each other, and a record using it would do a great deal of work. He is written here as the family has always had him.</li><li>Known in the family as “Uncle Dreddy”.</li><li>He married a Miss Holly, whose first name may have been Mary. They had eight children.</li><li>In 1845, at about 69, he signed over 38 acres on Wells Creek to Bird R. Boon — not for money, but “in consideration of my maintenance during life”. He was still living in 1850, aged 74.</li></ul>
   <p><strong>Still looking for:</strong> his parents. No record naming them has been found, and the courthouse in the North Carolina county his family likely came from burned twice, in 1830 and 1862.</p>
-  <p class="records">Records: 1845 deed, 1850 census, a 1987 family newsletter, his great-grandson’s 1913 biography</p>
+  <p class="records">Records: 1845 deed, 1850 census, his great-grandson’s 1913 biography. The name “Jonathan”: Ed Hettchen’s research and a 1987 family newsletter.</p>
 </dialog>
 <dialog id="mary" aria-labelledby="mary-name">
   <button class="close" type="button" aria-label="Close">×</button>
@@ -403,6 +417,14 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   <ul><li>The family’s papers include a page of the 1810 census of North Carolina listing an Isham Alsobrook, among a neighbourhood of Rushing families. But the county is not printed on the saved image — it comes from the name written on the file, and that says <em>Anson</em> County, the other end of the state from Halifax. Either one of the two is wrong, or these are two different men who shared an uncommon name.</li><li>Mary married in 1826 and died at Erin, in what was then Stewart County, so father and daughter would have been in the same corner of Tennessee.</li></ul>
   <p><strong>Still looking for:</strong> a Stewart County estate record for 1841 naming a daughter Mary Boone.</p>
   <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="danielb" aria-labelledby="danielb-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="danielb-name" tabindex="-1" autofocus>Daniel Boone</h2>
+  <dl><div><dt>Born</dt><dd>2 November 1734, Oley Township, Berks County, Pennsylvania</dd></div><div><dt>Died</dt><dd>26 September 1820, Femme Osage, Missouri</dd></div></dl>
+  <ul><li><strong>Israel’s younger brother — not a direct ancestor.</strong> He is on this tree as a brother, which if the line holds would make him Ed’s 7th great-uncle. Nobody here descends from him.</li><li><strong>Daniel Boone himself is not in question.</strong> He is one of the best-documented Americans of his century, and his parents, his brothers and his dates come from published record, not from this family’s papers.</li><li><strong>What is in question is whether this family reaches him.</strong> The join sits one card away, at Jonathan Boone. Everything from Jonathan upward is long-established Boone genealogy; everything below him is this family, traced through records to Tennessee. No document has yet been found joining the two.</li><li>So the honest way to read this card: if Jonathan Boone’s parentage holds, Daniel Boone is family. If it does not, this corner of the tree belongs to someone else.</li></ul>
+  <p><strong>Still looking for:</strong> nothing about Daniel Boone — he needs no proving. The record that matters is four generations below him, in Burke County, North Carolina.</p>
+  <p class="records">Daniel Boone’s own life is documented history. His place on <em>this</em> tree comes from Ed Hettchen’s research.</p>
 </dialog>
 <dialog id="jonathanb" aria-labelledby="jonathanb-name">
   <button class="close" type="button" aria-label="Close">×</button>
