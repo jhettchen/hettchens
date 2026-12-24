@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hettchen Family Tree</title>
-<meta name="description" content="Six generations of the Hettchen family.">
+<meta name="description" content="Seven generations of the Hettchen family.">
 <style>
 :root{
   color-scheme:light;
-  --bg:#f7f4ee; --card:#fffdf9; --ink:#2b2a28; --soft:#66625b; --line:#9a9387; --edge:#e2dcd0; --accent:#3f62a8; --gap:clamp(24px,3vw,56px);
+  --bg:#f7f4ee; --card:#fffdf9; --ink:#2b2a28; --soft:#66625b; --line:#9a9387; --edge:#e2dcd0; --accent:#3f62a8; --gap:clamp(20px,2.5vw,56px);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
@@ -20,7 +20,7 @@ main{flex:1;display:flex;overflow-x:auto;padding:clamp(28px,5vh,56px) clamp(20px
 .tree{margin:auto}
 ul{list-style:none;margin:0;padding:0}
 .node{display:flex;align-items:center}
-.card{width:clamp(128px,11.5vw,212px);flex:none;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:12px 14px}
+.card{width:clamp(124px,10vw,212px);flex:none;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:12px}
 .card b{display:block;font-weight:600;line-height:1.25}
 .card span{display:block;color:var(--soft);font-size:.875rem;margin-top:3px;font-variant-numeric:tabular-nums}
 .living{background:transparent;border-style:dashed;border-color:var(--line)}
@@ -37,7 +37,7 @@ footer{padding-bottom:32px;color:var(--soft);font-size:.875rem}
 .key span::before{content:"";display:inline-block;width:28px;margin-right:10px;vertical-align:middle;border-top:2px solid var(--line)}
 .key .k-family::before{border-top:2px dotted var(--accent)}
 footer p{margin:0;max-width:70ch}
-@media (max-width:1060px){
+@media (max-width:1180px){
   header{padding-top:28px}
   h1{font-size:1.75rem}
   header p{font-size:.9375rem;margin-top:8px}
@@ -62,20 +62,24 @@ footer p{margin:0;max-width:70ch}
   .g2>li:first-child::before{left:50%;width:0;top:-16px;bottom:auto;height:16px;border-width:0 0 0 2px;border-radius:0}
   .g2>li:last-child::before{left:calc(-50% - 12px);right:50%;width:auto;top:-16px;bottom:auto;height:16px;border-width:2px 2px 0 0;border-radius:0 8px 0 0}
   /* grandparents to great-grandparents, and further back */
-  .g3,.g4,.g5{padding-left:16px}
-  .g3>li,.g4>li,.g5>li{padding:10px 0 0}
-  .g3>li:first-child::before,.g3>li:last-child::before,.g4>li:first-child::before,.g4>li:last-child::before,.g5>li:first-child::before,.g5>li:last-child::before{left:-9px;width:9px;top:0;bottom:auto;height:32px;border-width:0 0 2px 2px;border-radius:0 0 0 8px}
-  .g3>li:first-child::after,.g4>li:first-child::after,.g5>li:first-child::after{content:"";position:absolute;left:-9px;top:20px;bottom:0;border-left:2px solid var(--line)}
+  .g3,.g4,.g5,.g6{padding-left:16px}
+  .g3>li,.g4>li,.g5>li,.g6>li{padding:10px 0 0}
+  .g3>li:first-child::before,.g3>li:last-child::before,.g4>li:first-child::before,.g4>li:last-child::before,.g5>li:first-child::before,.g5>li:last-child::before,.g6>li:first-child::before,.g6>li:last-child::before{left:-9px;width:9px;top:0;bottom:auto;height:32px;border-width:0 0 2px 2px;border-radius:0 0 0 8px}
+  .g3>li:first-child::after,.g4>li:first-child::after,.g5>li:first-child::after,.g6>li:first-child::after{content:"";position:absolute;left:-9px;top:20px;bottom:0;border-left:2px solid var(--line)}
+}
+@media (max-width:400px){
+  .g3,.g4,.g5,.g6{padding-left:12px}
+  .g5 .card{padding:10px 8px}
 }
 @media (max-width:350px){
-  .g5 .card{padding:10px 8px;font-size:.875rem}
+  .g5 .card{font-size:.875rem}
 }
 </style>
 </head>
 <body>
 <header>
   <h1>Hettchen Family Tree</h1>
-  <p>Six generations, from today back to great-great-great-grandparents.</p>
+  <p>Seven generations, from today back to about 1780.</p>
 </header>
 <main>
   <div class="tree">
@@ -92,8 +96,13 @@ footer p{margin:0;max-width:70ch}
                   <ul class="parents g4" aria-label="Henry’s parents">
                     <li><div class="node"><div class="card"><b>Franz (Frank) Hettchen</b><span>1850–1900</span></div>
                       <ul class="parents g5" aria-label="Franz’s parents">
-                        <li><div class="node"><div class="card"><b>Johannes Hettchen</b><span>Dates unknown</span></div></div></li>
-                        <li><div class="node"><div class="card"><b>Amalia Pilger</b><span>Dates unknown</span></div></div></li>
+                        <li><div class="node"><div class="card"><b>Johannes Hettchen</b><span>Born 1816</span></div>
+                          <ul class="parents g6" aria-label="Johannes’s parents">
+                            <li><div class="node"><div class="card"><b>Andreas Hettchen</b><span>Born about 1783</span></div></div></li>
+                            <li><div class="node"><div class="card"><b>Elisabeth Klee</b><span>Born about 1780</span></div></div></li>
+                          </ul>
+                        </div></li>
+                        <li><div class="node"><div class="card"><b>Amalia Pilger</b><span>1814–1853</span></div></div></li>
                       </ul>
                     </div></li>
                     <li><div class="node"><div class="card"><b>Katherine Heiser</b><span>Born 1853</span></div></div></li>
