@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hettchen Family Tree</title>
-<meta name="description" content="The ancestors of Ed and Martha Sue Hettchen, back to the 1770s.">
+<meta name="description" content="The ancestors of Ed and Martha Sue Hettchen, back to the 1690s.">
 <style>
 :root{
   color-scheme:light;
@@ -27,6 +27,8 @@ button.card{display:flex;flex-direction:column;justify-content:flex-start;align-
 button.card:hover{border-color:var(--line)}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .descendants{background:transparent;border-style:dashed;border-color:var(--line)}
+.card.research{border-style:dashed;border-color:var(--line)}
+.card em{display:block;margin-top:6px;font:500 .6875rem/1 ui-sans-serif,system-ui,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .descendants b{color:var(--soft);font-weight:500}
 .parents{position:relative;padding-left:var(--gap)}
 .parents::before{content:"";position:absolute;left:0;top:50%;width:calc(var(--gap)/2);border-top:2px solid var(--line)}
@@ -62,7 +64,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   header{padding-top:28px}
   header p{font-size:.9375rem;margin-top:8px}
   main{flex:none;padding-top:28px;padding-bottom:32px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-  .tree>.node{display:grid;grid-template-columns:repeat(10,var(--col));column-gap:var(--gap);row-gap:calc(var(--drop)*2);align-items:stretch}
+  .tree>.node{display:grid;grid-template-columns:repeat(18,var(--col));column-gap:var(--gap);row-gap:calc(var(--drop)*2);align-items:stretch}
   .parents,.parents>li,.parents>li>.node{display:contents}
   .parents::before,.parents>li::before{content:none!important}
   .card{position:relative;width:auto;grid-column:var(--c,1);padding:12px 14px}
@@ -72,6 +74,9 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   .g4>li>.node>.card{grid-row:5}
   .g5>li>.node>.card{grid-row:6}
   .g6>li>.node>.card{grid-row:7}
+  .g7>li>.node>.card{grid-row:8}
+  .g8>li>.node>.card{grid-row:9}
+  .g9>li>.node>.card{grid-row:10}
   /* child down to the bar, father straight below, mother along the bar */
   .card:not(:last-child)::after{content:"";position:absolute;left:calc(50% - 1px);top:100%;height:calc(var(--drop) + 1px);border-left:2px solid var(--line)}
   .parents>li>.node>.card::before{content:"";box-sizing:border-box;position:absolute;bottom:100%;right:calc(50% - 1px);width:calc((var(--col) + var(--gap))*var(--s,0) + 2px);height:calc(var(--drop) + 1px);border:0 solid var(--line);border-right-width:2px}
@@ -83,7 +88,8 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 <body>
 <header>
   <h1>Hettchen Family Tree</h1>
-  <p>The ancestors of Ed and Martha Sue Hettchen, back to the 1770s. Choose a name to learn more.</p>
+  <p>The ancestors of Ed and Martha Sue Hettchen, back to the 1690s. Choose a name to learn more.</p>
+  <p>Cards with a solid border rest on a record. Cards with a dashed border, marked <strong>Ed’s research</strong>, come from the family tree Ed built over many years — they stand as the family’s account until a record confirms or corrects them.</p>
 </header>
 <main>
   <div class="tree">
@@ -102,49 +108,49 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
                         <li><div class="node"><button class="card" type="button" data-person="elisabeth" aria-haspopup="dialog" style="--c:2;--s:1"><b>Elisabeth Klee</b><span>Born about 1780</span></button></div></li>
                       </ul>
                     </div></li>
-                    <li><div class="node"><button class="card" type="button" data-person="amalia" aria-haspopup="dialog" style="--c:2;--s:1"><b>Amalia Pilger</b><span>1814–1853</span></button></div></li>
+                    <li><div class="node"><button class="card" type="button" data-person="amalia" aria-haspopup="dialog" style="--c:3;--s:2"><b>Amalia Pilger</b><span>1814–1853</span></button></div></li>
                   </ul>
                 </div></li>
-                <li><div class="node"><button class="card" type="button" data-person="katherine" aria-haspopup="dialog" style="--c:2;--s:1"><b>Katherine Heiser</b><span>Born 1853</span></button></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="katherine" aria-haspopup="dialog" style="--c:4;--s:3"><b>Katherine Heiser</b><span>Born 1853</span></button></div></li>
               </ul>
             </div></li>
-            <li><div class="node"><button class="card" type="button" data-person="edna" aria-haspopup="dialog" style="--c:3;--s:2"><b>Edna May Becker</b><span>1896–1992</span></button>
+            <li><div class="node"><button class="card" type="button" data-person="edna" aria-haspopup="dialog" style="--c:5;--s:4"><b>Edna May Becker</b><span>1896–1992</span></button>
               <ul class="parents g3" aria-label="Edna’s parents">
-                <li><div class="node"><button class="card" type="button" data-person="hilberth" aria-haspopup="dialog" style="--c:3"><b>Hilberth Henry Becker</b><span>Dates unknown</span></button></div></li>
-                <li><div class="node"><button class="card" type="button" data-person="gertrude" aria-haspopup="dialog" style="--c:4;--s:1"><b>Elizabeth Gertrude Bauer</b><span>Dates unknown</span></button></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="hilberth" aria-haspopup="dialog" style="--c:5"><b>Hilberth Henry Becker</b><span>Dates unknown</span></button><ul class="parents g4" aria-label="Hilberth’s parents"><li><div class="node"><button class="card research" type="button" data-person="jgbecker" aria-haspopup="dialog" style="--c:5"><b>Johann George Becker</b><span>1841–1921</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="emmakort" aria-haspopup="dialog" style="--c:6;--s:1"><b>Emma Kort</b><span>1851–1912</span><em>Ed’s research</em></button></div></li></ul></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="gertrude" aria-haspopup="dialog" style="--c:7;--s:2"><b>Elizabeth Gertrude Bauer</b><span>Dates unknown</span></button></div></li>
               </ul>
             </div></li>
           </ul>
         </div></li>
-        <li><div class="node"><button class="card" type="button" data-person="martha" aria-haspopup="dialog" style="--c:5;--s:4"><b>Martha Sue Montgomery</b><span>1931–1984</span></button>
+        <li><div class="node"><button class="card" type="button" data-person="martha" aria-haspopup="dialog" style="--c:8;--s:7"><b>Martha Sue Montgomery</b><span>1931–1984</span></button>
           <ul class="parents g2" aria-label="Martha Sue’s parents">
-            <li><div class="node"><button class="card" type="button" data-person="marion" aria-haspopup="dialog" style="--c:5"><b>Marion Blaine Montgomery</b><span>1898–1964</span></button>
+            <li><div class="node"><button class="card" type="button" data-person="marion" aria-haspopup="dialog" style="--c:8"><b>Marion Blaine Montgomery</b><span>1898–1964</span></button>
               <ul class="parents g3" aria-label="Marion’s parents">
-                <li><div class="node"><button class="card" type="button" data-person="drm" aria-haspopup="dialog" style="--c:5"><b>Dr. William R. Montgomery</b><span>1832–1914</span></button></div></li>
-                <li><div class="node"><button class="card" type="button" data-person="ellen" aria-haspopup="dialog" style="--c:6;--s:1"><b>Ellen Virginia Holloway</b><span>1863–1938</span></button></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="drm" aria-haspopup="dialog" style="--c:8"><b>Dr. William R. Montgomery</b><span>1832–1914</span></button><ul class="parents g4" aria-label="Williamson’s parents"><li><div class="node"><button class="card research" type="button" data-person="jgmont" aria-haspopup="dialog" style="--c:8"><b>James G Montgomery</b><span>1780–1843</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="margarets" aria-haspopup="dialog" style="--c:9;--s:1"><b>Margaret M Stephenson</b><span>1788 – after 1860</span><em>Ed’s research</em></button></div></li></ul></div></li>
+                <li><div class="node"><button class="card" type="button" data-person="ellen" aria-haspopup="dialog" style="--c:10;--s:2"><b>Ellen Virginia Holloway</b><span>1863–1938</span></button><ul class="parents g4" aria-label="Ellen’s parents"><li><div class="node"><button class="card research" type="button" data-person="jsholloway" aria-haspopup="dialog" style="--c:10"><b>James S Holloway</b><span>1814–1883</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="mprice" aria-haspopup="dialog" style="--c:11;--s:1"><b>M. Price</b><span>1824–1900</span><em>Ed’s research</em></button></div></li></ul></div></li>
               </ul>
             </div></li>
-            <li><div class="node"><button class="card" type="button" data-person="lura" aria-haspopup="dialog" style="--c:7;--s:2"><b>Lura Agnes Boone</b><span>1900–1999</span></button>
+            <li><div class="node"><button class="card" type="button" data-person="lura" aria-haspopup="dialog" style="--c:12;--s:4"><b>Lura Agnes Boone</b><span>1900–1999</span></button>
               <ul class="parents g3" aria-label="Lura’s parents">
-                <li><div class="node"><button class="card" type="button" data-person="wrboone" aria-haspopup="dialog" style="--c:7"><b>William Robert Boone</b><span>1869–1921</span></button>
+                <li><div class="node"><button class="card" type="button" data-person="wrboone" aria-haspopup="dialog" style="--c:12"><b>William Robert Boone</b><span>1869–1921</span></button>
                   <ul class="parents g4" aria-label="William Robert’s parents">
-                    <li><div class="node"><button class="card" type="button" data-person="etheldred" aria-haspopup="dialog" style="--c:7"><b>Etheldred D. Boone</b><span>1839–1873</span></button>
+                    <li><div class="node"><button class="card" type="button" data-person="etheldred" aria-haspopup="dialog" style="--c:12"><b>Etheldred D. Boone</b><span>1839–1873</span></button>
                       <ul class="parents g5" aria-label="Etheldred’s parents">
-                        <li><div class="node"><button class="card" type="button" data-person="williamb" aria-haspopup="dialog" style="--c:7"><b>William Boone</b><span>1809–1873</span></button>
+                        <li><div class="node"><button class="card" type="button" data-person="williamb" aria-haspopup="dialog" style="--c:12"><b>William Boone</b><span>1809–1873</span></button>
                           <ul class="parents g6" aria-label="William’s parents">
-                            <li><div class="node"><button class="card" type="button" data-person="dred" aria-haspopup="dialog" style="--c:7"><b>Etheldred Boone</b><span>About 1776 – after 1850</span></button></div></li>
+                            <li><div class="node"><button class="card" type="button" data-person="dred" aria-haspopup="dialog" style="--c:12"><b>Jonathan Etheldred Boone</b><span>About 1776 – after 1850</span></button><ul class="parents g7" aria-label="Jonathan Etheldred’s parents"><li><div class="node"><button class="card research" type="button" data-person="jonathanb" aria-haspopup="dialog" style="--c:12"><b>Jonathan Boone</b><span>1750–1826</span><em>Ed’s research</em></button><ul class="parents g8" aria-label="Jonathan’s parents"><li><div class="node"><button class="card research" type="button" data-person="israelb" aria-haspopup="dialog" style="--c:12"><b>Israel Boone</b><span>1726–1756</span><em>Ed’s research</em></button><ul class="parents g9" aria-label="Israel’s father"><li><div class="node"><button class="card research" type="button" data-person="squireb" aria-haspopup="dialog" style="--c:12"><b>Squire Boone</b><span>1696–1765</span><em>Ed’s research</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="marthamaug" aria-haspopup="dialog" style="--c:13;--s:1"><b>Martha Maugridge</b><span>1726–1755</span><em>Ed’s research</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="annastarnes" aria-haspopup="dialog" style="--c:14;--s:2"><b>Anna Starnes</b><span>1760–1819</span><em>Ed’s research</em></button></div></li></ul></div></li>
                           </ul>
                         </div></li>
-                        <li><div class="node"><button class="card" type="button" data-person="mary" aria-haspopup="dialog" style="--c:8;--s:1"><b>Mary Alsobrooks</b><span>1808–1858</span></button></div></li>
+                        <li><div class="node"><button class="card" type="button" data-person="mary" aria-haspopup="dialog" style="--c:15;--s:3"><b>Mary Alsobrooks</b><span>1808–1858</span></button><ul class="parents g6" aria-label="Mary’s father"><li><div class="node"><button class="card research" type="button" data-person="isham" aria-haspopup="dialog" style="--c:15"><b>Isham Alsobrook</b><span>About 1774 – 1841</span><em>Ed’s research</em></button></div></li></ul></div></li>
                       </ul>
                     </div></li>
-                    <li><div class="node"><button class="card" type="button" data-person="marthat" aria-haspopup="dialog" style="--c:8;--s:1"><b>Martha Matilda Turner</b><span>1850–1928</span></button></div></li>
+                    <li><div class="node"><button class="card" type="button" data-person="marthat" aria-haspopup="dialog" style="--c:16;--s:4"><b>Martha Matilda Turner</b><span>1850–1928</span></button></div></li>
                   </ul>
                 </div></li>
-                <li><div class="node"><button class="card" type="button" data-person="lois" aria-haspopup="dialog" style="--c:9;--s:2"><b>Lois Uffelman</b><span>1880–1911</span></button>
+                <li><div class="node"><button class="card" type="button" data-person="lois" aria-haspopup="dialog" style="--c:17;--s:5"><b>Lois Uffelman</b><span>1880–1911</span></button>
                   <ul class="parents g4" aria-label="Lois’s parents">
-                    <li><div class="node"><button class="card" type="button" data-person="uffelman" aria-haspopup="dialog" style="--c:9"><b>John H. Uffelman</b><span>1850–1921</span></button></div></li>
-                    <li><div class="node"><button class="card" type="button" data-person="theodosia" aria-haspopup="dialog" style="--c:10;--s:1"><b>Theodosia Sizemore</b><span>1858–1941</span></button></div></li>
+                    <li><div class="node"><button class="card" type="button" data-person="uffelman" aria-haspopup="dialog" style="--c:17"><b>John H. Uffelman</b><span>1850–1921</span></button></div></li>
+                    <li><div class="node"><button class="card" type="button" data-person="theodosia" aria-haspopup="dialog" style="--c:18;--s:1"><b>Theodosia Sizemore</b><span>1858–1941</span></button></div></li>
                   </ul>
                 </div></li>
               </ul>
@@ -156,7 +162,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   </div>
 </main>
 <footer>
-  <p>Every connection shown here is supported by at least one record. Ed and Martha Sue’s children and later generations aren’t named, for privacy.</p>
+  <p>Connections on solid cards are supported by at least one record — a census, a certificate, a deed, a gravestone. Connections on dashed cards come from Ed Hettchen’s research; no record has been found for them yet, either way. Ed and Martha Sue’s children and later generations aren’t named, for privacy.</p>
 </footer>
 <dialog id="ed" aria-labelledby="ed-name">
   <button class="close" type="button" aria-label="Close">×</button>
@@ -329,7 +335,7 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
 </dialog>
 <dialog id="dred" aria-labelledby="dred-name">
   <button class="close" type="button" aria-label="Close">×</button>
-  <h2 id="dred-name" tabindex="-1" autofocus>Etheldred Boone</h2>
+  <h2 id="dred-name" tabindex="-1" autofocus>Jonathan Etheldred Boone</h2>
   <dl><div><dt>Born</dt><dd>About 1776, North Carolina</dd></div><div><dt>Died</dt><dd>After 1850, Tennessee</dd></div></dl>
   <ul><li>The first of this family in Tennessee. He settled on Wells Creek, near what is now Erin, and the family has been there ever since.</li><li>Known in the family as “Uncle Dreddy”. Records spell his name Etheldred, Ethildred and Ethedriel.</li><li>He married a Miss Holly, whose first name may have been Mary. They had eight children.</li><li>In 1845, at about 69, he signed over 38 acres on Wells Creek to Bird R. Boon — not for money, but “in consideration of my maintenance during life”. He was still living in 1850, aged 74.</li></ul>
   <p><strong>Still looking for:</strong> his parents. No record naming them has been found, and the courthouse in the North Carolina county his family likely came from burned twice, in 1830 and 1862.</p>
@@ -341,6 +347,102 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   <dl><div><dt>Born</dt><dd>1 March 1808, North Carolina</dd></div><div><dt>Died</dt><dd>26 April 1858</dd></div></dl>
   <ul><li>Called Polly in her grandson’s biography.</li><li>Shares a gravestone with William at Lockhart Cemetery, Erin. It spells her name “Marry”.</li></ul>
   <p class="records">Records: 1850 census, gravestone, her grandson’s 1913 biography</p>
+</dialog>
+<dialog id="jgbecker" aria-labelledby="jgbecker-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="jgbecker-name" tabindex="-1" autofocus>Johann George Becker</h2>
+  <dl><div><dt>Born</dt><dd>9 January 1841, Wellingerode, Hesse-Nassau, Germany</dd></div><div><dt>Died</dt><dd>18 August 1921, Baltimore</dd></div></dl>
+  <ul><li>If this holds, it means the Beckers came from <strong>Wellingerode</strong>, in Hesse — a second German village in the family’s story, and a long way from Melbach, where the Hettchens came from.</li><li>He is given as the father of Hilberth Becker, who was born in Maryland in 1873, so he had crossed the Atlantic by then.</li></ul>
+  <p><strong>Still looking for:</strong> his Maryland death certificate from 1921. Certificates of that period name the dead person’s parents and birthplace, so one document would test the village, the date and the whole connection at once — and it can be found without going to a German archive.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="emmakort" aria-labelledby="emmakort-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="emmakort-name" tabindex="-1" autofocus>Emma Kort</h2>
+  <dl><div><dt>Born</dt><dd>June 1851, Hesse, Germany</dd></div><div><dt>Died</dt><dd>20 August 1912, Chicago</dd></div></dl>
+  <ul><li>Her husband is recorded as dying in Baltimore nine years after her, so if both dates are right the two were apart at the end. It is just as likely that one of the dates is wrong.</li></ul>
+  <p><strong>Still looking for:</strong> an Illinois death certificate for 1912, which would name her parents. Worth trying the spellings Kort, Kordt and Kohrt.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="jgmont" aria-labelledby="jgmont-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="jgmont-name" tabindex="-1" autofocus>James G Montgomery</h2>
+  <dl><div><dt>Born</dt><dd>1780, Orange County, North Carolina</dd></div><div><dt>Died</dt><dd>March 1843, McNairy County, Tennessee</dd></div></dl>
+  <ul><li>He fits what the records already say. Two censuses taken twenty years apart report that Williamson’s father was born in North Carolina, his mother in South Carolina, and Williamson himself in Tennessee in 1832. This couple matches all three.</li><li>McNairy County, where he is said to have died, is also where Williamson is said to have been born.</li></ul>
+  <p><strong>Still looking for:</strong> an estate or court record in McNairy County for a death in March 1843. A will or a widow’s dower would name his children outright, and settle this either way.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="margarets" aria-labelledby="margarets-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="margarets-name" tabindex="-1" autofocus>Margaret M Stephenson</h2>
+  <dl><div><dt>Born</dt><dd>29 September 1788, Sharon, York County, South Carolina</dd></div><div><dt>Died</dt><dd>After 1860, Itawamba County, Mississippi</dd></div></dl>
+  <ul><li><strong>The family owns an original document that may be hers.</strong> In December 1847 the United States granted 159.76 acres in Tippah County, Mississippi to <em>Huldah Montgomery</em> — in her own name, with the printed words “his heirs” struck through and “her” written in by hand. It is signed by President Polk.</li><li>“Mahulda” shortens to “Huldah”, and a woman buying land alone in 1847 is exactly what a widow would do if her husband had died in 1843.</li><li>The patent names no husband and no son, so it cannot prove the connection by itself. What it does is point at a county nobody had thought to search.</li></ul>
+  <p><strong>Still looking for:</strong> the 1850 census of Tippah County, Mississippi. Williamson would have been 18 and quite possibly still at home. Finding him in her household would turn this from family research into a documented fact.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="jsholloway" aria-labelledby="jsholloway-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="jsholloway-name" tabindex="-1" autofocus>James S Holloway</h2>
+  <dl><div><dt>Born</dt><dd>1814, South Carolina</dd></div><div><dt>Died</dt><dd>16 December 1883, Georgia</dd></div></dl>
+  <ul><li>A James Holloway of exactly the right age appears on an 1850 census page kept with the family’s papers, in Orange County, North Carolina. That household is recorded as born in North Carolina rather than South, which may mean it is a different family — or may be no more than a slip, since the two state names are one word apart and the census taker was working his way down a page of North Carolina families.</li></ul>
+  <p><strong>Still looking for:</strong> the 1870 and 1880 censuses of Pontotoc County, Mississippi, where his wife is said to have died. Ellen was born in Mississippi in 1863, and her obituary names a brother, E. P. Holloway, who should be in the same household as a boy. Worth trying Holaway, Holliway and Holoway.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="mprice" aria-labelledby="mprice-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="mprice-name" tabindex="-1" autofocus>M. Price</h2>
+  <dl><div><dt>Born</dt><dd>1824, South Carolina</dd></div><div><dt>Died</dt><dd>1900, Pontotoc, Mississippi</dd></div></dl>
+  <ul><li><strong>Her first name has been lost.</strong> Ed’s tree records only the initial M, with Price in brackets — which means Price is almost certainly the name she was born with, and the rest of her name did not survive. This page is named for what is left of it.</li><li>If she is Ellen’s mother, she is the only person on this tree whose given name nobody now knows.</li></ul>
+  <p><strong>Still looking for:</strong> her name. A death at Pontotoc in 1900 falls inside the period when Mississippi counties were keeping records, and the 1900 census was taken that June.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="isham" aria-labelledby="isham-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="isham-name" tabindex="-1" autofocus>Isham Alsobrook</h2>
+  <dl><div><dt>Born</dt><dd>About 1774, Halifax County, North Carolina</dd></div><div><dt>Died</dt><dd>1841, Stewart County, Tennessee</dd></div></dl>
+  <ul><li>The family’s papers include a page of the 1810 census of North Carolina listing an Isham Alsobrook, among a neighbourhood of Rushing families. But the county is not printed on the saved image — it comes from the name written on the file, and that says <em>Anson</em> County, the other end of the state from Halifax. Either one of the two is wrong, or these are two different men who shared an uncommon name.</li><li>Mary married in 1826 and died at Erin, in what was then Stewart County, so father and daughter would have been in the same corner of Tennessee.</li></ul>
+  <p><strong>Still looking for:</strong> a Stewart County estate record for 1841 naming a daughter Mary Boone.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="jonathanb" aria-labelledby="jonathanb-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="jonathanb-name" tabindex="-1" autofocus>Jonathan Boone</h2>
+  <dl><div><dt>Born</dt><dd>21 November 1750, the Yadkin valley, Rowan County, North Carolina</dd></div><div><dt>Died</dt><dd>26 November 1826, Burke County, North Carolina</dd></div></dl>
+  <ul><li><strong>This is the join the whole Boone story rests on.</strong> Everything above him — Israel, Squire, Devon — is well-known Boone genealogy that many people have worked on for a long time. Everything below him is this family, traced back through records to Jonathan Etheldred Boone. He is where the two meet.</li><li>It is also the one link in the chain that no document has yet been found for.</li></ul>
+  <p><strong>Still looking for:</strong> a will, estate division or land sale in Burke County, North Carolina from 1826 or soon after. Records like that name children. If one lists a son born about 1775 who went to Tennessee, the connection holds. If it lists his children and no such son is among them, it does not — and that would be just as worth knowing.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="annastarnes" aria-labelledby="annastarnes-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="annastarnes-name" tabindex="-1" autofocus>Anna Starnes</h2>
+  <dl><div><dt>Born</dt><dd>14 May 1760, the valley of the Yadkin, Rowan County, North Carolina</dd></div><div><dt>Died</dt><dd>24 July 1819, Lenoir, Caldwell County, North Carolina</dd></div></dl>
+  <ul><li>Ed’s tree gives her marriage as about 1770, which would make her ten years old at her wedding. The same year sits on her husband’s entry, where it is unremarkable, so it was most likely copied across. One of the two numbers needs correcting.</li></ul>
+  <p><strong>Still looking for:</strong> a Rowan County marriage record, which would fix both the date and her parents.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="israelb" aria-labelledby="israelb-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="israelb-name" tabindex="-1" autofocus>Israel Boone</h2>
+  <dl><div><dt>Born</dt><dd>20 May 1726, Neshaminy Creek, Chalfont, Pennsylvania</dd></div><div><dt>Died</dt><dd>26 June 1756, Dutchman’s Creek, Rowan County, North Carolina</dd></div></dl>
+  <ul><li><strong>Daniel Boone’s elder brother</strong>, and the heart of the family’s Daniel Boone story. If the line holds, Squire Boone is Ed’s 7th great-grandfather and Daniel Boone his 7th great-uncle.</li><li>He died at thirty, a year after his wife and at the same place.</li></ul>
+  <p><strong>Still looking for:</strong> something that ties him to Jonathan Boone of Burke County by record rather than by name.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="marthamaug" aria-labelledby="marthamaug-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="marthamaug-name" tabindex="-1" autofocus>Martha Maugridge</h2>
+  <dl><div><dt>Born</dt><dd>9 May 1726, Oley Township, Berks County, Pennsylvania</dd></div><div><dt>Died</dt><dd>26 June 1755, Dutchman’s Creek, Rowan County, North Carolina</dd></div></dl>
+  <ul><li>Oley Township is where the Boone family settled when they first came to Pennsylvania, so the name sits naturally in this family.</li><li>Maugridge appears more than once in Boone genealogy, and in more than one generation — which is exactly the kind of repetition that can put a person on the wrong rung of a tree. Worth checking that she belongs where she has been placed.</li></ul>
+  <p><strong>Still looking for:</strong> a Pennsylvania marriage or church record naming her husband.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
+</dialog>
+<dialog id="squireb" aria-labelledby="squireb-name">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="squireb-name" tabindex="-1" autofocus>Squire Boone</h2>
+  <dl><div><dt>Born</dt><dd>25 November 1696, Bradninch, Devon, England</dd></div><div><dt>Died</dt><dd>2 January 1765, Salisbury, Rowan County, North Carolina</dd></div></dl>
+  <ul><li><strong>Daniel Boone’s father</strong>, and the furthest back this tree reaches. He left Devon as a young man, settled in Pennsylvania, and later moved south to the Yadkin valley in North Carolina.</li><li>Ed’s tree does not give him a name. The entry reads only “Boone Sr., Father of”, with this birth date and place attached — and a birth at Bradninch on 25 November 1696 is Squire Boone’s, which is how he has been identified here.</li><li>Bradninch is the only place in this family’s story outside Germany and the United States.</li></ul>
+  <p><strong>Still looking for:</strong> nothing, at this end. What is missing is four generations below him, between Jonathan Boone and this family.</p>
+  <p class="records">From Ed Hettchen’s research. No record has been found for this yet.</p>
 </dialog>
 <script>
 document.querySelectorAll('[data-person]').forEach(function(card){
