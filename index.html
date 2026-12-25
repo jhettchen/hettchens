@@ -106,20 +106,32 @@ dialog .records{padding-top:14px;border-top:1px solid var(--edge);color:var(--so
   .card.brother::after{content:none}
 }
 @media (min-width:1061px){
-/* The brothers. Only the ancestor stands in the flow, so the pair's row is exactly as tall
-   as any single-parent row and the ordinary bracket maths lands on his centre on its own.
-   The brother hangs above him and reaches the line by his own elbow. Earlier this row was
-   nudged with a hand-tuned 75%, which was only ever right for one particular set of cards
-   and broke the moment Sarah Morgan was added above. */
+/* The brothers, drawn as a fork. Each of their two lines meets a shared bar, and they
+   leave it as one trunk, from the MIDDLE of that bar, so the eye reads at once that the
+   two of them come from the same pair of parents rather than that one hangs off the other.
+   Three things have to hold at once, and none of them is allowed a hand-tuned number:
+   1. Israel alone stands in the flow, so the row is as tall as any single-parent row and
+      Jonathan's bracket still points at Israel -- the father -- and not at the fork.
+   2. The brother is placed by his CENTRE, a fixed --span above Israel's: `bottom` lifts him
+      to the right height and translateY(50%) takes back half his own box, so the span is
+      the same whatever is written on his card. Each half of the fork is then --span/2.
+   3. The parents are lifted half a span by relative positioning, which moves them on the
+      page but not in the layout, so their trunk lands on the fork's midpoint while Martha
+      and the rest of the row stay exactly where they were.
+   --span also has to be generous: a husband and wife sit one --sgap apart everywhere on
+   this chart, so a brother parked at that distance simply read as a second spouse, which
+   is what made this corner confusing -- far more than any line did. */
+li.pair{--span:calc(var(--gap)*1.5 + 72px)}
 .stack{display:block;position:relative;flex:none}
 .stack>.card{display:block}
 .stack>.card:last-child{position:relative}
-.stack>.card:first-child{position:absolute;left:0;bottom:calc(100% + var(--sgap))}
-.stack>.card:first-child::after{content:"";position:absolute;left:100%;width:calc(var(--gap)/2);top:50%;height:calc(100% + var(--sgap));border:0 solid var(--line);border-top-width:2px;border-right-width:2px;border-top-right-radius:8px}
-/* the grandparents sit a gap further out, so the brother's elbow has room to come down
-   onto the ancestor's line before it reaches their bracket */
-li.pair>.node>.parents{padding-left:calc(var(--gap)*2)}
-li.pair>.node>.parents::before{width:calc(var(--gap)*1.5)}
+.stack>.card:first-child{position:absolute;left:0;bottom:calc(50% + var(--span));transform:translateY(50%)}
+.stack>.card:first-child::after{content:"";position:absolute;left:100%;top:50%;height:calc(var(--span)/2);width:calc(var(--gap)/2);border:0 solid var(--line);border-top-width:2px;border-right-width:2px;border-top-right-radius:8px}
+.stack>.card:last-child::before{content:"";position:absolute;left:100%;bottom:50%;height:calc(var(--span)/2);width:calc(var(--gap)/2);border:0 solid var(--line);border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:8px}
+/* the parents sit a further gap out, and their trunk now starts at the fork bar rather
+   than at Israel's card, or it would poke out to the left of the fork as a stray tick */
+li.pair>.node>.parents{padding-left:calc(var(--gap)*3);top:calc(var(--span)/-2)}
+li.pair>.node>.parents::before{left:calc(var(--gap)/2);width:calc(var(--gap)*2)}
 }
 </style>
 </head>
@@ -177,7 +189,7 @@ li.pair>.node>.parents::before{width:calc(var(--gap)*1.5)}
                       <ul class="parents g5" aria-label="Etheldred’s parents">
                         <li><div class="node"><button class="card" type="button" data-person="williamb" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>William Boone</b><span>1809–1873</span></button>
                           <ul class="parents g6" aria-label="William’s parents">
-                            <li><div class="node"><button class="card" type="button" data-person="dred" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Jonathan Etheldred Boone</b><span>About 1776 – after 1850</span></button><ul class="parents g7" aria-label="Jonathan Etheldred’s parents"><li><div class="node"><button class="card research" type="button" data-person="jonathanb" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Jonathan Boone</b><span>1750–1826</span><em>Ed’s research</em></button><ul class="parents g8" aria-label="Jonathan’s parents"><li class="pair"><div class="node"><div class="stack"><button class="card research brother" type="button" data-person="danielb" data-line="boone" aria-haspopup="dialog" style="--c:14;--sb:2"><b>Daniel Boone</b><span>1734–1820</span><em>Israel’s brother</em></button><button class="card research" type="button" data-person="israelb" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Israel Boone</b><span>1726–1756</span><em>Ed’s research</em></button></div><ul class="parents g9" aria-label="Their parents"><li><div class="node"><button class="card research" type="button" data-person="squireb" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Squire Boone</b><span>1696–1765</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="sarahm" data-line="boone" aria-haspopup="dialog" style="--c:13;--s:1"><b>Sarah Morgan</b><span>1700–1777</span></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="marthamaug" data-line="boone" aria-haspopup="dialog" style="--c:13;--s:1"><b>Martha Maugridge</b><span>1726–1755</span><em>Ed’s research</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="annastarnes" data-line="boone" aria-haspopup="dialog" style="--c:14;--s:2"><b>Anna Starnes</b><span>1760–1819</span><em>Ed’s research</em></button></div></li></ul></div></li>
+                            <li><div class="node"><button class="card" type="button" data-person="dred" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Jonathan Etheldred Boone</b><span>About 1776 – after 1850</span></button><ul class="parents g7" aria-label="Jonathan Etheldred’s parents"><li><div class="node"><button class="card research" type="button" data-person="jonathanb" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Jonathan Boone</b><span>1750–1826</span><em>Ed’s research</em></button><ul class="parents g8" aria-label="Jonathan’s parents"><li class="pair"><div class="node"><div class="stack"><button class="card research brother" type="button" data-person="danielb" data-line="boone" aria-haspopup="dialog" style="--c:14;--sb:2"><b>Daniel Boone</b><span>1734–1820</span></button><button class="card research" type="button" data-person="israelb" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Israel Boone</b><span>1726–1756</span><em>Ed’s research</em></button></div><ul class="parents g9" aria-label="Their parents"><li><div class="node"><button class="card research" type="button" data-person="squireb" data-line="boone" aria-haspopup="dialog" style="--c:12"><b>Squire Boone</b><span>1696–1765</span><em>Ed’s research</em></button></div></li><li><div class="node"><button class="card research" type="button" data-person="sarahm" data-line="boone" aria-haspopup="dialog" style="--c:13;--s:1"><b>Sarah Morgan</b><span>1700–1777</span></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="marthamaug" data-line="boone" aria-haspopup="dialog" style="--c:13;--s:1"><b>Martha Maugridge</b><span>1726–1755</span><em>Ed’s research</em></button></div></li></ul></div></li><li><div class="node"><button class="card research" type="button" data-person="annastarnes" data-line="boone" aria-haspopup="dialog" style="--c:14;--s:2"><b>Anna Starnes</b><span>1760–1819</span><em>Ed’s research</em></button></div></li></ul></div></li>
                           </ul>
                         </div></li>
                         <li><div class="node"><button class="card" type="button" data-person="mary" data-line="alsobrook" aria-haspopup="dialog" style="--c:15;--s:3"><b>Mary Alsobrooks</b><span>1808–1858</span></button><ul class="parents g6" aria-label="Mary’s father"><li><div class="node"><button class="card research" type="button" data-person="isham" data-line="alsobrook" aria-haspopup="dialog" style="--c:15"><b>Isham Alsobrook</b><span>About 1774 – 1841</span><em>Ed’s research</em></button></div></li></ul></div></li>
