@@ -35,10 +35,6 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [data-line="uffelman"]{--l:#8a5a2b}
 body.lines .card[data-line]{border-color:var(--l);background:color-mix(in srgb,var(--l) 7%,var(--card))}
 body.lines button.card[data-line]:hover{border-color:var(--l);background:color-mix(in srgb,var(--l) 14%,var(--card))}
-.legend{display:none;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:0;font-size:.8125rem;color:var(--soft)}
-body.lines .legend{display:flex}
-.legend li{display:flex;align-items:center;gap:7px}
-.legend li::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--l);flex:none}
 .toggle{margin:16px 0 0}
 .toggle button{font:inherit;font-size:.8125rem;color:var(--soft);background:transparent;border:1px solid var(--edge);border-radius:999px;padding:6px 14px;cursor:pointer}
 .toggle button:hover{border-color:var(--line);color:var(--ink)}
@@ -127,7 +123,6 @@ li.pair>.node>.parents::before{left:calc(var(--gap)/2);width:var(--gap)}
   <p>The ancestors of Ed and Martha Sue Hettchen, back to the 1690s. Choose a name to learn more.</p>
   <p>Cards with a solid border rest on a record. Cards with a dashed border come from the family tree <strong>Ed Hettchen</strong> built over many years — they stand as the family’s account until a record confirms or corrects them.</p>
   <p class="toggle"><button id="linetoggle" type="button" aria-pressed="true">Colour by family line</button></p>
-  <ul class="legend" aria-label="Family lines"><li data-line="hettchen">Hettchen</li><li data-line="becker">Becker</li><li data-line="montgomery">Montgomery</li><li data-line="holloway">Holloway</li><li data-line="boone">Boone</li><li data-line="alsobrook">Alsobrook</li><li data-line="uffelman">Uffelman</li></ul>
 </header>
 <main>
   <div class="tree">
@@ -485,10 +480,10 @@ li.pair>.node>.parents::before{left:calc(var(--gap)/2);width:var(--gap)}
 <dialog id="sarahm" aria-labelledby="sarahm-name">
   <button class="close" type="button" aria-label="Close">×</button>
   <h2 id="sarahm-name" tabindex="-1" autofocus>Sarah Morgan</h2>
-  <dl><div><dt>Born</dt><dd>1700, Gwynedd, Pennsylvania</dd></div><div><dt>Died</dt><dd>1777, Rowan County, North Carolina</dd></div></dl>
-  <ul><li>Squire Boone’s wife, and mother to both Israel and Daniel Boone — eleven children in all. She married Squire at Gwynedd in 1720, and the family moved south to the Yadkin valley about 1750.</li><li><strong>She is not from Ed’s research.</strong> Ed’s tree leaves Squire’s marriage blank and names no wife at all. Sarah comes from published Boone genealogy, which has been worked over thoroughly for this family.</li><li>That does not make her place here any firmer than the rest of this corner. She stands or falls with the same join at Jonathan Boone.</li></ul>
+  <dl><div><dt>Born</dt><dd>1700 — no place recorded</dd></div><div><dt>Died</dt><dd>1777, reportedly</dd></div></dl>
+  <ul><li>Squire Boone’s wife, and mother to both Israel and Daniel Boone. They married on <strong>23 September 1720</strong>, at the Friends’ meeting house at Gwynedd in Pennsylvania — both were Quakers. The family moved south to the Yadkin valley in North Carolina about 1750.</li><li><strong>She is not from Ed’s research.</strong> Ed’s tree leaves Squire’s marriage blank and names no wife at all. Sarah is here from Hazel Atterbury Spraker’s <em>The Boone Family</em> (1922), which prints the couple’s Quaker marriage certificate word for word — signed by Squire Boone and Sarah Boone.</li><li>That certificate names her father, <strong>Edward Morgan</strong> of Gwynedd. It is the best-documented connection anywhere on this side of the tree.</li><li>Her own dates are the weakest thing about her. The 1700 birth is stated without a source, and Spraker qualifies the 1777 death himself as resting on a “supposed” headstone. Neither is firm, and her birthplace is not recorded at all.</li><li>None of which makes her place on <em>this</em> tree any firmer. She stands or falls with the same join at Jonathan Boone as everyone else in this corner.</li></ul>
   <p><strong>Still looking for:</strong> nothing about Sarah Morgan herself. As with the rest of this branch, the record that matters is four generations below her, in Burke County, North Carolina.</p>
-  <p class="records">Published Boone genealogy — not Ed Hettchen’s tree, which names no wife for Squire.</p>
+  <p class="records">Spraker, <em>The Boone Family</em> (1922), quoting the Gwynedd Monthly Meeting marriage certificate. Not from Ed Hettchen’s tree, which names no wife for Squire.</p>
 </dialog>
 <dialog id="squireb" aria-labelledby="squireb-name">
   <button class="close" type="button" aria-label="Close">×</button>
